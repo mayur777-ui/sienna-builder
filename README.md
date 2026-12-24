@@ -1,4 +1,4 @@
-# ⚡ Sienna Builder
+# ⚡ FriggaSlice
 
 > Local evaluation demo of a visual platform to configure and test AI-powered chatbots that connect to REST APIs.
 
@@ -182,7 +182,7 @@ The AI detects the intent, calls the configured endpoint where appropriate, and 
 ## 📂 Project Structure
 
 ```
-sienna-builder/
+FriggaSlice/
 ├── backend/                   # Express + TypeScript backend
 │   └── src/
 │       ├── __tests__/         # Vitest + Supertest API & service tests
