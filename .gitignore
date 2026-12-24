@@ -44,3 +44,4 @@ mongodb-data/
 # Misc
 *.tgz
 .tmp/
+.nvmrc

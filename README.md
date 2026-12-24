@@ -72,7 +72,7 @@ npm install -g pnpm@11.25.0
 
 ```bash
 git clone -b FriggaSlice https://github.com/mayur777-ui/sienna-builder.git
-cd sienna-builder/sienna-builder
+cd sienna-builder
 ```
 
 **2. Start MongoDB**
