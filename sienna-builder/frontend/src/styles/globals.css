@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-bg text-text;
+    font-family: var(--ds-font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Design system scrollbar is already defined in tokens.css */
+  /* This overrides it for consistency with Tailwind */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ds-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ds-accent);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ds-accent-55);
+  }
+}
+
+/* Utility classes for editorial reveal animations */
+@layer utilities {
+  .ds-sec-label {
+    @apply font-body font-medium text-label tracking-label uppercase text-accent;
+  }
+
+  .ds-display {
+    @apply font-display font-display text-text-strong;
+    line-height: var(--ds-lh-head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .ds-rule {
+    @apply w-full h-px bg-border;
+  }
+
+  .ds-rule-blue {
+    @apply w-full h-px;
+    background: linear-gradient(90deg, var(--ds-accent) 0%, transparent 60%);
+  }
+}
