@@ -1,11 +1,11 @@
 # ⚡ Sienna Builder
 
-> Visual platform to build and deploy AI-powered chatbots that connect to your APIs — no custom backend required.
+> Local evaluation demo of a visual platform to configure and test AI-powered chatbots that connect to REST APIs.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-8.x-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -38,7 +38,7 @@ Two operational modes adapt to your use case:
 
 | Layer | Technology |
 |---|---|
-| **Backend** | Express 4 · TypeScript 5.7 · Node.js 18+ |
+| **Backend** | Express 4 · TypeScript 5.7 · Node.js 24.x |
 | **Database** | MongoDB 8 · Mongoose 8 |
 | **Frontend** | React 19 · Vite 6 · Tailwind CSS 3.4 |
 | **State** | Zustand 5 · TanStack Query 5 |
@@ -53,15 +53,15 @@ Two operational modes adapt to your use case:
 
 | Requirement | Version |
 |---|---|
-| Node.js | 18 or higher |
-| pnpm | 8 or higher |
+| Node.js | 24.x (24.15.0 or newer) |
+| pnpm | 11.25.0 |
 | MongoDB | 6+ locally or a MongoDB Atlas URI |
 | AI Provider | API key for any OpenAI-compatible service |
 
 Install pnpm if you don't have it:
 
 ```bash
-npm install -g pnpm
+npm install -g pnpm@11.25.0
 ```
 
 ---
@@ -75,13 +75,23 @@ git clone -b FriggaSlice https://github.com/mayur777-ui/sienna-builder.git
 cd sienna-builder/sienna-builder
 ```
 
-**2. Set up the backend**
+**2. Start MongoDB**
+
+Use a running local MongoDB 6+ instance or a reachable MongoDB Atlas URI. If Docker is installed, for example:
+
+```bash
+docker run --name sienna-mongo -d -p 127.0.0.1:27017:27017 -v sienna-mongo-data:/data/db mongo:8
+```
+
+**3. Set up the backend**
 
 ```bash
 cd backend
-pnpm install
+pnpm install --frozen-lockfile
 cp .env.example .env
 ```
+
+On Windows PowerShell, use `Copy-Item .env.example .env`.
 
 Edit `backend/.env`:
 
@@ -95,11 +105,11 @@ NODE_ENV=development
 
 > Your AI provider API key is configured per-project from the UI — not in `.env`.
 
-**3. Set up the frontend**
+**4. Set up the frontend**
 
 ```bash
 cd ../frontend
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ---
@@ -153,7 +163,7 @@ POST /api/chat
 }
 ```
 
-The AI detects the intent, calls the configured endpoint, and returns a natural language response.
+The AI detects the intent, calls the configured endpoint where appropriate, and returns a response. The example URL is illustrative; configure a real or locally controlled test API before testing.
 
 ---
 
@@ -212,23 +222,32 @@ pnpm test
 - **Backend:** 15 tests across 3 suites (`app.test.ts`, `flows.test.ts`, `services.test.ts`) covering health/error middleware, route ordering & Zod schemas, Mustache template rendering, and Agent tool-calling guards.
 - **Frontend:** 10 tests across 3 suites (`stores.test.ts`, `ui.test.tsx`, `Dashboard.test.tsx`) covering Zustand state stores, UI primitives, and Dashboard rendering.
 
+**Independent review on 24 December 2026:** A fresh Linux checkout/copy of the fix, using Node 24.24.0 and pnpm 11.25.0, passed `pnpm install --frozen-lockfile`, both production builds, and all 25 tests (15 backend, 10 frontend). Only the expected esbuild postinstall is explicitly allowed; dependency release-age checks remained enabled. This is automated build/unit/API-test evidence from the review, not a claim that the candidate used Code0 or that live provider calls were tested.
+
 ---
 
 ## ⚠️ Known Limitations
 
-- **Database & Live AI:** Running the full server (`pnpm dev` / `pnpm start`) requires a reachable MongoDB instance (`MONGODB_URI` in `backend/.env`) and a valid AI provider key. Live MongoDB and live LLM end-to-end flows were not executed in the automated Vitest suite (which mocks Mongoose models and OpenAI calls).
+- **Database & Live AI:** Running the full server (`pnpm dev` / `pnpm start`) requires a reachable MongoDB instance (`MONGODB_URI` in `backend/.env`). Model-backed features additionally require a valid compatible AI provider key configured in the local UI. Live MongoDB and live LLM end-to-end flows were not executed in the automated Vitest suite (which mocks Mongoose models and OpenAI calls).
 - **Security (Local Demo Only):** This application is intended for **local development and evaluation demos**, not unauthenticated public deployment:
   - No user authentication or authorization middleware is implemented.
   - Per-project `ai_config.api_key` values are stored in plaintext in MongoDB and returned on `GET /api/projects/:id` (imported projects default to `CONFIGURE_API_KEY` until updated in **Config AI**).
   - External endpoint URLs are validated with Zod (`url()`) without private-network SSRF IP/hostname filtering.
 - **Agent Tool Loop Cap:** Autonomous Agent mode caps tool-calling iterations at 10 per message to prevent infinite model loops.
-- **pnpm Lockfile:** Recent devDependency additions (e.g. Vitest) may trigger pnpm release-age checks under `--frozen-lockfile` in strict environments; use `pnpm install` if `--frozen-lockfile` rejects recent releases.
+- **Reproducibility:** Use the committed pnpm lockfiles with `pnpm install --frozen-lockfile` and the documented Node/pnpm versions. Do not loosen dependency security checks; if installation fails, report the exact package and error.
 
 ---
 
 ## 📸 Screenshots & Demo
 
-> Add screenshots of the running UI (`Dashboard`, `Flows Wizard`, `Simulator`) or a short demo video link here before final submission.
+To demonstrate the app locally using synthetic data:
+
+1. Start MongoDB, backend and frontend as described above, and open the dashboard.
+2. Create a project with a test provider configuration; add a controlled REST endpoint and preview the flow wizard.
+3. Open the simulator, ask a question about the test data, and inspect the debug panel. Reload the app to check persisted project configuration.
+4. Capture screenshots of Dashboard, Flow Wizard and Simulator or a short demo recording. Do not display real API keys or confidential data.
+
+**Candidate evidence pending:** add the actual screenshots or recording link before submitting. A live LLM call requires a valid provider key.
 
 ---
 
@@ -240,6 +259,7 @@ This project is based on [Jsequeirag/sienna-builder](https://github.com/Jsequeir
 - **Backend Bug Fixes:** Fixed shadowed `GET /api/projects/:projectId/flows/stats` route order, preserved `source`/`static_value`/`missing_message` in `flows.schema.ts`, fixed duplicate user message & unbounded `while (true)` loop in `aiService.ts`, and added cascade delete + ObjectId validation + import key fallback in `projects.service.ts`.
 - **Frontend Bug Fixes:** Fixed `Dashboard` `DashboardData` type & `updatedAt` field mismatch, awaited `mutateAsync` in `FlowWizard`, invalidated `['projects']` on import in `ConfigAI`, synced project selection in `Simulator`, and resolved TypeScript strict-mode build errors.
 - **Testing:** Added Vitest + Supertest (`backend/`, 15 tests) and Vitest + Testing Library (`frontend/`, 10 tests).
+- **Review fixes (AI-assisted):** Restored the original MIT-licensed conversation Logs and ConversationDetail components required by existing router imports; pinned the Node/pnpm baseline and direct dependencies, regenerated lockfiles without relaxing release-age checks, and removed the stale frontend npm lockfile. These review fixes are separate from the candidate’s own Code0 activities.
 
 ---
 
