@@ -45,17 +45,17 @@ export function MainLayout({ children }: MainLayoutProps) {
     <div className="flex h-screen bg-bg">
       {/* Sidebar */}
       <nav
-        className="w-56 flex flex-col bg-surface border-r border-border flex-shrink-0"
+        className="w-60 flex flex-col bg-surface border-r border-border flex-shrink-0"
         aria-label="Main navigation"
       >
         {/* Header */}
         <div className="px-4 py-4 border-b border-border">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-6 rounded-md bg-accent flex items-center justify-center">
-              <Bot size={13} className="text-text-strong" />
+          <div className="flex items-center gap-2.5 mb-3.5">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 shadow-sm shadow-indigo-950/60 flex items-center justify-center">
+              <Bot size={15} className="text-white" />
             </div>
-            <span className="font-display font-display text-text-strong text-sm tracking-caps uppercase">
-              Sienna Builder
+            <span className="font-display font-bold text-text-strong text-sm tracking-tight">
+              FriggaSlice
             </span>
           </div>
 

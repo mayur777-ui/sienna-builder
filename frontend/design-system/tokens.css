@@ -7,34 +7,34 @@
    ===================================================================== */
 
 :root {
-  /* ---- Color · Fondos -------------------------------------------- */
-  --ds-bg:            #07070f;   /* fondo base (casi negro azulado)   */
-  --ds-surface:       #0e0e1a;   /* tarjetas / paneles                */
-  --ds-surface-glass: rgba(7, 7, 15, 0.7);  /* overlay con blur       */
+  /* ---- Color · Backgrounds --------------------------------------- */
+  --ds-bg:            #09090b;   /* Zinc 950 base                    */
+  --ds-surface:       #111116;   /* Elevated card / sidebar surface  */
+  --ds-surface-glass: rgba(17, 17, 22, 0.75);
 
-  /* ---- Color · Bordes / líneas ----------------------------------- */
-  --ds-border:        #141428;   /* divisores y bordes estándar       */
-  --ds-border-soft:   #1a1a28;   /* bordes de chips / sutiles         */
+  /* ---- Color · Borders ------------------------------------------- */
+  --ds-border:        #22222e;   /* Crisp hairline border            */
+  --ds-border-soft:   #2d2d3b;   /* Subtle chip / control border     */
 
-  /* ---- Color · Acento -------------------------------------------- */
-  --ds-accent:        #1a2fff;   /* azul eléctrico (color de marca)   */
-  --ds-accent-55:     #1a2fff55; /* acento al ~33% (hover bordes)     */
-  --ds-accent-33:     #1a2fff33; /* glows                             */
-  --ds-accent-22:     #1a2fff22; /* bordes muy sutiles                */
+  /* ---- Color · Accent -------------------------------------------- */
+  --ds-accent:        #4f46e5;   /* Indigo 600 primary               */
+  --ds-accent-55:     rgba(99, 102, 241, 0.5);
+  --ds-accent-33:     rgba(99, 102, 241, 0.25);
+  --ds-accent-22:     rgba(99, 102, 241, 0.14);
 
-  /* ---- Color · Texto --------------------------------------------- */
-  --ds-text-strong:   #ffffff;   /* títulos                           */
-  --ds-text:          #e2ddd5;   /* cuerpo principal (blanco cálido)  */
-  --ds-text-muted:    #9a9ab2;   /* descripciones                     */
-  --ds-text-muted-2:  #8a8aa0;   /* secundario                        */
-  --ds-text-faint:    #6e6e88;   /* etiquetas / metadatos             */
+  /* ---- Color · Text ---------------------------------------------- */
+  --ds-text-strong:   #fafafa;   /* Headings                         */
+  --ds-text:          #e4e4e7;   /* Primary body                     */
+  --ds-text-muted:    #a1a1aa;   /* Secondary descriptions           */
+  --ds-text-muted-2:  #8b8b96;   /* Muted controls                   */
+  --ds-text-faint:    #63636e;   /* Metadata / placeholders          */
 
-  /* ---- Color · Estado -------------------------------------------- */
-  --ds-success:       #22c77a;   /* "disponible" / online             */
+  /* ---- Color · Status -------------------------------------------- */
+  --ds-success:       #10b981;   /* Emerald 500                      */
 
-  /* ---- Tipografía ------------------------------------------------- */
-  --ds-font-display: 'Big Shoulders Display', sans-serif; /* titulares condensados, UPPERCASE */
-  --ds-font-body:    'DM Sans', sans-serif;               /* cuerpo y etiquetas               */
+  /* ---- Typography ------------------------------------------------ */
+  --ds-font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --ds-font-body:    'Inter', system-ui, -apple-system, sans-serif;
 
   /* Pesos semánticos — REGLA DE LEGIBILIDAD:
        · texto < 15px  → nunca por debajo de --ds-fw-regular (400)
@@ -44,33 +44,33 @@
 
      Nota de contraste: el texto en color de ACENTO (azul) sobre fondo oscuro
      se percibe más delgado por su baja luminancia → usa --ds-fw-strong (600). */
-  --ds-fw-light:   300;
+  --ds-fw-light:   400;
   --ds-fw-regular: 400;
   --ds-fw-medium:  500;
   --ds-fw-strong:  600;
-  --ds-fw-display: 900;
+  --ds-fw-display: 700;
 
-  /* Escala (clamp = responsive fluido) */
-  --ds-fs-hero:    clamp(56px, 7vw, 88px);
-  --ds-fs-h2:      clamp(42px, 4vw, 56px);
-  --ds-fs-stat:    36px;
-  --ds-fs-lead:    19px;
-  --ds-fs-body:    17px;
-  --ds-fs-desc:    15px;
+  /* Scale */
+  --ds-fs-hero:    clamp(36px, 4vw, 48px);
+  --ds-fs-h2:      clamp(22px, 2vw, 28px);
+  --ds-fs-stat:    28px;
+  --ds-fs-lead:    17px;
+  --ds-fs-body:    15px;
+  --ds-fs-desc:    14px;
   --ds-fs-sm:      13px;
   --ds-fs-xs:      12px;
   --ds-fs-label:   11px;
 
   /* Tracking (letter-spacing) */
-  --ds-ls-label:   4px;   /* etiquetas de sección UPPERCASE */
-  --ds-ls-caps:    2px;   /* small caps                     */
-  --ds-ls-tight:   1px;
+  --ds-ls-label:   0.08em;
+  --ds-ls-caps:    0.04em;
+  --ds-ls-tight:   -0.015em;
 
-  /* Interlineado */
-  --ds-lh-hero:    0.85;
-  --ds-lh-head:    0.92;
+  /* Line height */
+  --ds-lh-hero:    1.1;
+  --ds-lh-head:    1.25;
   --ds-lh-lead:    1.5;
-  --ds-lh-body:    1.85;
+  --ds-lh-body:    1.6;
 
   /* ---- Espaciado (escala de 4px) --------------------------------- */
   --ds-space-1:  4px;
@@ -110,7 +110,7 @@ body {
   background: var(--ds-bg);
   color: var(--ds-text);
   font-family: var(--ds-font-body);
-  font-weight: 300;
+  font-weight: 400;
   overflow-x: hidden;
 }
 
@@ -126,41 +126,44 @@ a { color: inherit; text-decoration: none; }
    UTILIDADES
    ===================================================================== */
 
-/* Etiqueta de sección — "— Sección" en azul con tracking ancho */
+/* Section label */
 .ds-sec-label {
   font-family: var(--ds-font-body);
-  font-weight: var(--ds-fw-medium);
+  font-weight: var(--ds-fw-strong);
   font-size: var(--ds-fs-label);
   letter-spacing: var(--ds-ls-label);
   text-transform: uppercase;
-  color: var(--ds-accent);
+  color: #818cf8;
 }
 
-/* Titular display: condensado, mayúsculas, muy ajustado */
+/* Display heading */
 .ds-display {
   font-family: var(--ds-font-display);
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 700;
   line-height: var(--ds-lh-head);
-  letter-spacing: 1px;
+  letter-spacing: -0.02em;
   color: var(--ds-text-strong);
 }
 
-/* Líneas divisorias */
+/* Divider rules */
 .ds-rule       { width: 100%; height: 1px; background: var(--ds-border); }
 .ds-rule-blue  { width: 100%; height: 1px;
                  background: linear-gradient(90deg, var(--ds-accent) 0%, transparent 60%); }
 
-/* Barra de acento (el "tick" vertical junto a títulos) */
-.ds-accent-bar { width: var(--ds-bar-thin); height: 32px; background: var(--ds-accent); }
+/* Accent bar */
+.ds-accent-bar { width: var(--ds-bar-thin); height: 28px; background: var(--ds-accent); border-radius: 9999px; }
 
-/* Tarjeta base */
+/* Card base */
 .ds-card {
   background: var(--ds-surface);
   border: 1px solid var(--ds-border);
-  transition: border-color var(--ds-dur-hover);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: border-color var(--ds-dur-hover), box-shadow var(--ds-dur-hover);
 }
-.ds-card:hover { border-color: var(--ds-accent-55); }
+.ds-card:hover {
+  border-color: var(--ds-accent-55);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
 
 /* Chip / tag */
 .ds-tag {

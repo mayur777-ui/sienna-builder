@@ -41,14 +41,14 @@
 /* Utility classes for editorial reveal animations */
 @layer utilities {
   .ds-sec-label {
-    @apply font-body font-medium text-label tracking-label uppercase text-accent;
+    @apply font-body font-semibold text-label tracking-label uppercase;
+    color: #818cf8;
   }
 
   .ds-display {
-    @apply font-display font-display text-text-strong;
+    @apply font-display font-bold text-text-strong;
     line-height: var(--ds-lh-head);
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    letter-spacing: -0.02em;
   }
 
   .ds-rule {

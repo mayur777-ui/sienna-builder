@@ -99,11 +99,11 @@ export function Simulator() {
       {/* Header */}
       <header className="flex items-center justify-between px-5 py-3 border-b border-border bg-surface flex-shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center">
-            <Bot size={15} className="text-text-strong" />
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 shadow-sm shadow-indigo-950/60 flex items-center justify-center">
+            <Bot size={15} className="text-white" />
           </div>
-          <h1 className="font-display font-display text-text-strong tracking-caps uppercase text-sm">
-            Sienna Builder
+          <h1 className="font-display font-bold text-text-strong tracking-tight text-sm">
+            FriggaSlice
           </h1>
           <div className="flex items-center gap-1.5">
             <div className="w-px h-4 bg-border" />
