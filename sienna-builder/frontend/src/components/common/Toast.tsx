@@ -30,7 +30,7 @@ function ToastCard({ toast }: { toast: ToastItem }) {
       <button
         onClick={() => remove(toast.id)}
         className="text-slate-400 hover:text-slate-200 transition-colors"
-        aria-label="Cerrar notificación"
+        aria-label="Close notification"
       >
         <X size={14} />
       </button>

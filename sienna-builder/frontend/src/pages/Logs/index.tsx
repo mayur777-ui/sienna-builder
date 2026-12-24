@@ -35,17 +35,17 @@ export function Logs() {
     { enabled: !!projectId }
   );
 
-  if (!projectId) return <p className="p-6 text-slate-400">Selecciona un proyecto primero.</p>;
+  if (!projectId) return <p className="p-6 text-slate-400">Select a project first.</p>;
 
   return (
     <div className="p-6 space-y-5">
-      <h1 className="text-xl font-semibold text-slate-100">Logs de conversaciones</h1>
+      <h1 className="text-xl font-semibold text-slate-100">Conversation logs</h1>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 p-4 bg-slate-800 rounded-xl border border-slate-700">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <Filter size={13} />
-          Filtros:
+          Filters:
         </div>
         <div>
           <Input
@@ -69,7 +69,7 @@ export function Logs() {
             onChange={(e) => setFlowId(e.target.value)}
             className="text-xs py-1.5"
           >
-            <option value="">Todos los flujos</option>
+            <option value="">All flows</option>
             {(flows as Flow[]).map((f) => (
               <option key={f._id} value={f._id}>
                 {f.name}
@@ -90,7 +90,7 @@ export function Logs() {
       {!isPending && conversations.length === 0 && (
         <div className="flex flex-col items-center gap-3 py-16 text-slate-400">
           <FileText size={40} strokeWidth={1.5} />
-          <p className="text-sm">Sin conversaciones con los filtros actuales</p>
+          <p className="text-sm">No conversations match the current filters</p>
         </div>
       )}
 
@@ -109,7 +109,7 @@ export function Logs() {
                 <div>
                   <p className="text-sm font-mono text-slate-200">{conv.session_id}</p>
                   <p className="text-xs text-slate-500">
-                    {new Date(conv.updatedAt).toLocaleString('es')}
+                    {new Date(conv.updatedAt).toLocaleString('en-US')}
                   </p>
                 </div>
               </div>

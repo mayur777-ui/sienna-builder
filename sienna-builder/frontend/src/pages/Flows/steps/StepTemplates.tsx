@@ -83,7 +83,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
     try {
       setPreviewText(Mustache.render(template, buildSampleData()));
     } catch (err) {
-      setPreviewText(`Error en template: ${err}`);
+      setPreviewText(`Template error: ${err}`);
     }
   };
 
@@ -93,16 +93,16 @@ export function StepTemplates({ form }: StepTemplatesProps) {
     if (!projectId || aiPreviewLoading) return;
     setAiPreviewLoading(true);
     setPreviewTarget(label);
-    setPreviewText('Generando respuesta con IA...');
+    setPreviewText('Generating AI response...');
     try {
       const renderedPrompt = Mustache.render(promptTemplate, buildSampleData());
       const res = await flowsApi.previewResponse(projectId, renderedPrompt);
       setPreviewText(
-        res.error ? `⚠️ ${res.error}` : res.response || '(la IA no devolvió contenido)'
+        res.error ? `⚠️ ${res.error}` : res.response || '(AI returned no content)'
       );
     } catch (err) {
       setPreviewText(
-        `Error al previsualizar con IA: ${err instanceof Error ? err.message : String(err)}`
+        `Error previewing with AI: ${err instanceof Error ? err.message : String(err)}`
       );
     } finally {
       setAiPreviewLoading(false);
@@ -120,9 +120,9 @@ export function StepTemplates({ form }: StepTemplatesProps) {
         {/* Response endpoint selector */}
         {responseEndpoints.length > 0 && (
           <div className="p-3 rounded-lg bg-blue-900/20 border border-blue-700/50">
-            <Label className="text-xs text-blue-300 mb-1">Endpoint para enviar resultado (opcional)</Label>
+            <Label className="text-xs text-blue-300 mb-1">Endpoint to send result (optional)</Label>
             <Select {...register('output.response_endpoint_id')} className="text-xs py-1.5">
-              <option value="">No enviar a endpoint</option>
+              <option value="">Do not send to endpoint</option>
               {responseEndpoints.map((ep) => (
                 <option key={ep._id} value={ep._id}>
                   {ep.name} (GET)
@@ -130,7 +130,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
               ))}
             </Select>
             <p className="text-xs text-blue-300/70 mt-1">
-              Después de completar el flujo, se llamará a este endpoint con el resultado. Útil para webhooks, analytics o notificaciones.
+              After completing the flow, this endpoint will be called with the result. Useful for webhooks, analytics, or notifications.
             </p>
           </div>
         )}
@@ -140,35 +140,35 @@ export function StepTemplates({ form }: StepTemplatesProps) {
           // CASE: With endpoint → show syntax help
           fields.length > 0 ? (
             <div className="p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-xs text-slate-400">
-              <p className="font-medium text-slate-300 mb-1">Sintaxis</p>
+              <p className="font-medium text-slate-300 mb-1">Syntax</p>
               <p>
-                <code className="text-blue-300">{'{{campo}}'}</code> para valores,{' '}
-                <code className="text-blue-300">{'{{#items}}...{{/items}}'}</code> para arrays.
-                Escribe <code className="text-amber-300">{'{'}</code> para autocompletar.
+                <code className="text-blue-300">{'{{field}}'}</code> for values,{' '}
+                <code className="text-blue-300">{'{{#items}}...{{/items}}'}</code> for arrays.
+                Type <code className="text-amber-300">{'{'}</code> to autocomplete.
               </p>
             </div>
           ) : (
             <div className="p-3 rounded-lg bg-slate-700/50 border border-slate-600 text-xs text-slate-400">
-              <p className="font-medium text-slate-300 mb-1">Endpoint sin campos definidos</p>
+              <p className="font-medium text-slate-300 mb-1">Endpoint without defined fields</p>
               <p>
-                El endpoint seleccionado no tiene campos configurados. La respuesta será <strong>texto fijo</strong>{' '}
-                o <strong>generado por IA</strong> sin variables externas.
+                The selected endpoint has no configured fields. The response will be <strong>static text</strong>{' '}
+                or <strong>AI-generated</strong> without external variables.
               </p>
             </div>
           )
         ) : (
           // CASE: Without endpoint → show clear explanation of two modes
           <div className="p-3 rounded-lg bg-blue-900/20 border border-blue-700/50 text-xs text-blue-300/90">
-            <p className="font-medium mb-2">🔹 Flujo sin endpoint de datos</p>
+            <p className="font-medium mb-2">🔹 Flow without data endpoint</p>
             <p className="mb-2">
-              Este flujo <strong>no llama a APIs externas</strong>. Dos opciones disponibles:
+              This flow <strong>does not call external APIs</strong>. Two options available:
             </p>
             <ul className="list-disc ml-4 space-y-1 mb-2">
-              <li><strong>Modo estático:</strong> Respuestas predefinidas (sin IA)</li>
-              <li><strong>Modo IA:</strong> La IA responde usando solo el mensaje del usuario (sin variables externas)</li>
+              <li><strong>Static mode:</strong> Predefined responses (no AI)</li>
+              <li><strong>AI mode:</strong> AI responds using only the user message (no external variables)</li>
             </ul>
             <p className="text-blue-300/70">
-              No hay variables <code>{'{{campo}}'}</code> disponibles porque no hay origen de datos.
+              No <code>{'{{field}}'}</code> variables are available because there is no data source.
             </p>
           </div>
         )}
@@ -187,7 +187,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
                   : 'border-slate-600 text-slate-400 hover:border-slate-500'
               )}
             >
-              {m === 'static' ? 'Plantilla estática (Mustache)' : 'Generado por IA'}
+              {m === 'static' ? 'Static template (Mustache)' : 'AI-generated'}
             </button>
           ))}
         </div>
@@ -196,16 +196,16 @@ export function StepTemplates({ form }: StepTemplatesProps) {
           <p className="text-xs text-slate-400 -mt-2">
             {endpointId ? (
               <>
-                En modo IA escribís un <strong>prompt</strong> con{' '}
-                <code className="text-blue-300">{'{{campo}}'}</code>; la IA reemplaza los campos
-                con los datos reales del endpoint y redacta la respuesta. El caso de{' '}
-                <strong>error</strong> (endpoint caído) sigue siendo estático.
+                In AI mode you write a <strong>prompt</strong> with{' '}
+                <code className="text-blue-300">{'{{field}}'}</code>; the AI replaces the fields
+                with real endpoint data and drafts the response. The{' '}
+                <strong>error</strong> case (endpoint down) remains static.
               </>
             ) : (
               <>
-                En modo IA escribís un <strong>prompt</strong> para guiar la respuesta. La IA procesará{' '}
-                el mensaje del usuario sin datos externos (sin <code className="text-blue-300">{'{{campo}}'}</code>).
-                Útil para respuestas conversacionales o generales.
+                In AI mode you write a <strong>prompt</strong> to guide the response. The AI will process{' '}
+                the user message without external data (no <code className="text-blue-300">{'{{field}}'}</code>).
+                Useful for conversational or general responses.
               </>
             )}
           </p>
@@ -216,16 +216,16 @@ export function StepTemplates({ form }: StepTemplatesProps) {
             {/* success prompt */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <Label>Prompt — Resultado exitoso</Label>
+                <Label>Prompt — Successful result</Label>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
                   loading={aiPreviewLoading}
-                  onClick={() => handlePreviewAI('success (IA)', successPrompt ?? '')}
+                  onClick={() => handlePreviewAI('success (AI)', successPrompt ?? '')}
                 >
                   <Eye size={12} />
-                  Probar con IA
+                  Test with AI
                 </Button>
               </div>
               <TemplateEditor
@@ -233,26 +233,26 @@ export function StepTemplates({ form }: StepTemplatesProps) {
                 onChange={(v) => setValue('output.success_prompt', v)}
                 fields={fields}
                 rows={5}
-                placeholder={'Usá {{title}} y {{description}} para armar un título con emojis, y agregá {{amenities}} de forma clara.'}
+                placeholder={'Use {{title}} and {{description}} to build a title with emojis, and include {{amenities}} clearly.'}
               />
               <p className="text-xs text-slate-500 mt-1">
-                La IA recibe este prompt ya con los datos reales y redacta el mensaje al usuario.
+                The AI receives this prompt with the real data and writes the message to the user.
               </p>
             </div>
 
             {/* empty prompt */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <Label>Prompt — Sin resultados</Label>
+                <Label>Prompt — No results</Label>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
                   loading={aiPreviewLoading}
-                  onClick={() => handlePreviewAI('empty (IA)', emptyPrompt ?? '')}
+                  onClick={() => handlePreviewAI('empty (AI)', emptyPrompt ?? '')}
                 >
                   <Eye size={12} />
-                  Probar con IA
+                  Test with AI
                 </Button>
               </div>
               <TemplateEditor
@@ -260,22 +260,22 @@ export function StepTemplates({ form }: StepTemplatesProps) {
                 onChange={(v) => setValue('output.empty_prompt', v)}
                 fields={fields}
                 rows={3}
-                placeholder="No hay resultados. Invitá al usuario a reformular la búsqueda de forma amable."
+                placeholder="No results found. Politely invite the user to rephrase their search."
               />
             </div>
 
             {/* error template (static — no data to feed the AI) */}
             <div>
-              <Label>Mensaje de error (estático)</Label>
+              <Label>Error message (static)</Label>
               <TemplateEditor
                 value={errorTemplate ?? ''}
                 onChange={(v) => setValue('output.error_template', v)}
                 fields={fields}
                 rows={2}
-                placeholder="Ocurrió un error al procesar tu solicitud."
+                placeholder="An error occurred while processing your request."
               />
               <p className="text-xs text-slate-500 mt-1">
-                Se usa si el endpoint falla (no hay datos para la IA).
+                Used if the endpoint fails (no data for AI).
               </p>
             </div>
           </>
@@ -283,9 +283,9 @@ export function StepTemplates({ form }: StepTemplatesProps) {
           <>
             {(['success', 'empty', 'error'] as const).map((type) => {
               const labels = {
-                success: 'Template — Resultado exitoso',
-                empty: 'Template — Sin resultados',
-                error: 'Template — Error del endpoint',
+                success: 'Template — Successful result',
+                empty: 'Template — No results',
+                error: 'Template — Endpoint error',
               };
               const values = {
                 success: successTemplate,
@@ -298,9 +298,9 @@ export function StepTemplates({ form }: StepTemplatesProps) {
                 error: (v: string) => setValue('output.error_template', v),
               };
               const placeholders = {
-                success: 'Se encontraron {{total}} resultados:\n{{#items}}- {{nombre}}{{/items}}',
-                empty: 'No encontré resultados para tu búsqueda.',
-                error: 'Ocurrió un error al procesar tu solicitud.',
+                success: 'Found {{total}} results:\n{{#items}}- {{name}}{{/items}}',
+                empty: 'No results found for your search.',
+                error: 'An error occurred while processing your request.',
               };
 
               return (
@@ -314,7 +314,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
                       onClick={() => handlePreview(labels[type], values[type] ?? '')}
                     >
                       <Eye size={12} />
-                      Previsualizar
+                      Preview
                     </Button>
                   </div>
                   <TemplateEditor
@@ -335,17 +335,17 @@ export function StepTemplates({ form }: StepTemplatesProps) {
           <div className="rounded-xl border border-blue-700/50 bg-blue-900/20 p-4">
             <div className="flex items-center justify-between mb-2">
               <p className="text-xs font-medium text-blue-300">
-                Previsualización — {previewTarget} (datos de ejemplo)
+                Preview — {previewTarget} (sample data)
               </p>
               <button
                 onClick={() => setPreviewTarget(null)}
                 className="text-xs text-slate-400 hover:text-slate-200"
               >
-                cerrar ×
+                close ×
               </button>
             </div>
             <pre className="text-sm text-slate-200 whitespace-pre-wrap bg-slate-900 rounded-lg p-3">
-              {previewText || '(vacío)'}
+              {previewText || '(empty)'}
             </pre>
           </div>
         )}
@@ -355,7 +355,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
       {fields.length > 0 && endpointId && (
         <aside className="w-52 flex-shrink-0">
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-            Variables disponibles
+            Available variables
           </p>
           <div className="space-y-1">
             {fields.map((f) => (
@@ -365,7 +365,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
                 onClick={() => copyField(f.name)}
                 className="w-full flex items-center justify-between rounded-lg px-2.5 py-1.5
                            bg-slate-800 hover:bg-slate-700 transition-colors group text-left"
-                title="Clic para copiar"
+                title="Click to copy"
               >
                 <div>
                   <code className="text-xs text-blue-400">{`{{${f.name}}}`}</code>
@@ -378,7 +378,7 @@ export function StepTemplates({ form }: StepTemplatesProps) {
               </button>
             ))}
           </div>
-          <p className="text-xs text-slate-600 mt-2">Clic para copiar al portapapeles</p>
+          <p className="text-xs text-slate-600 mt-2">Click to copy to clipboard</p>
         </aside>
       )}
     </div>

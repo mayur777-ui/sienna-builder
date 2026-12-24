@@ -41,7 +41,7 @@ export function ConversationDetail() {
     {},
     () => {
       setReclassifyMsg(null);
-      addToast('Reclasificación guardada', 'success');
+      addToast('Reclassification saved', 'success');
     }
   );
 
@@ -53,11 +53,11 @@ export function ConversationDetail() {
         <button
           onClick={() => navigate('/logs')}
           className="p-1.5 rounded-md text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition-colors"
-          aria-label="Volver a logs"
+          aria-label="Back to logs"
         >
           <ArrowLeft size={16} />
         </button>
-        <h1 className="text-xl font-semibold text-slate-100">Detalle de conversación</h1>
+        <h1 className="text-xl font-semibold text-slate-100">Conversation detail</h1>
       </div>
 
       {data?.conversation && (
@@ -104,7 +104,7 @@ export function ConversationDetail() {
                   )}>
                     <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                     <p className={cn('text-xs mt-1', isUser ? 'text-blue-200' : 'text-slate-400')}>
-                      {new Date(msg.createdAt).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}
+                      {new Date(msg.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
                 </div>
@@ -133,7 +133,7 @@ export function ConversationDetail() {
                         className="text-xs text-amber-500 hover:text-amber-400 flex items-center gap-1 transition-colors"
                       >
                         <Tag size={11} />
-                        reclasificar
+                        reclassify
                       </button>
                     )}
                   </div>
@@ -144,18 +144,18 @@ export function ConversationDetail() {
                   <div className="ml-9 mt-2 rounded-lg bg-slate-900 border border-slate-700 p-3 text-xs">
                     {typeof meta?.matched_flow_name === 'string' && meta.matched_flow_name.length > 0 && (
                       <p className="text-slate-300 mb-1">
-                        Flujo: <span className="text-blue-400">{String(meta.matched_flow_name)}</span>
+                        Flow: <span className="text-blue-400">{String(meta.matched_flow_name)}</span>
                       </p>
                     )}
                     {meta?.extracted_params != null && (
                       <div className="mb-1">
-                        <p className="text-slate-400 mb-0.5">Params extraídos:</p>
+                        <p className="text-slate-400 mb-0.5">Extracted params:</p>
                         <pre className="text-green-300">{JSON.stringify(meta.extracted_params, null, 2)}</pre>
                       </div>
                     )}
                     {meta?.endpoint_response != null && (
                       <div>
-                        <p className="text-slate-400 mb-0.5">Respuesta endpoint:</p>
+                        <p className="text-slate-400 mb-0.5">Endpoint response:</p>
                         <pre className="text-slate-300 max-h-32 overflow-y-auto">
                           {JSON.stringify(meta.endpoint_response, null, 2)}
                         </pre>
@@ -163,7 +163,7 @@ export function ConversationDetail() {
                     )}
                     {meta?.reclassification != null && typeof meta.reclassification === 'object' && (
                       <div className="mt-2 pt-2 border-t border-slate-700 text-amber-400">
-                        Reclasificado →{' '}
+                        Reclassified →{' '}
                         {String((meta.reclassification as Record<string, unknown>).corrected_flow_id)}
                       </div>
                     )}
@@ -178,7 +178,7 @@ export function ConversationDetail() {
                       onChange={(e) => setSelectedFlowForReclassify(e.target.value)}
                       className="text-xs py-1.5 flex-1"
                     >
-                      <option value="">Seleccionar flujo correcto...</option>
+                      <option value="">Select correct flow...</option>
                       {(flows as Flow[]).map((f) => (
                         <option key={f._id} value={f._id}>{f.name}</option>
                       ))}
@@ -191,14 +191,14 @@ export function ConversationDetail() {
                         reclassify({ messageId: msg._id, flowId: selectedFlowForReclassify })
                       }
                     >
-                      Guardar
+                      Save
                     </Button>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => setReclassifyMsg(null)}
                     >
-                      Cancelar
+                      Cancel
                     </Button>
                   </div>
                 )}

@@ -17,7 +17,7 @@ export function Greeting() {
   const addToast = useToastStore((s) => s.add);
 
   const [type, setType] = useState<'static' | 'ai'>('static');
-  const [message, setMessage] = useState('¡Hola! ¿En qué puedo ayudarte?');
+  const [message, setMessage] = useState('Hello! How can I help you?');
   const [prompt, setPrompt] = useState('');
 
   // Test simulator
@@ -36,7 +36,7 @@ export function Greeting() {
   useEffect(() => {
     if (project?.greeting) {
       setType(project.greeting.type);
-      setMessage(project.greeting.message ?? '¡Hola! ¿En qué puedo ayudarte?');
+      setMessage(project.greeting.message ?? 'Hello! How can I help you?');
       setPrompt(project.greeting.prompt ?? '');
     }
   }, [project]);
@@ -56,7 +56,7 @@ export function Greeting() {
       } as Parameters<typeof projectsApi.update>[1]),
     [['project', projectId]],
     {},
-    () => addToast('Greeting guardado', 'success')
+    () => addToast('Greeting saved', 'success')
   );
 
   const handleTestGreeting = async () => {
@@ -76,7 +76,7 @@ export function Greeting() {
         addToast(res.debug.error, 'info');
       }
     } catch {
-      addToast('Error al obtener el greeting', 'error');
+      addToast('Error fetching greeting', 'error');
     } finally {
       setTesting(false);
     }
@@ -96,13 +96,13 @@ export function Greeting() {
       });
       setTestMessages((msgs) => [...msgs, { role: 'assistant', content: res.response }]);
     } catch {
-      addToast('Error al enviar mensaje', 'error');
+      addToast('Error sending message', 'error');
     } finally {
       setTesting(false);
     }
   };
 
-  if (!projectId) return <p className="p-6 text-slate-400">Selecciona un proyecto primero.</p>;
+  if (!projectId) return <p className="p-6 text-slate-400">Select a project first.</p>;
 
   return (
     <div className="p-6 space-y-6 max-w-2xl">
@@ -121,58 +121,58 @@ export function Greeting() {
                 : 'border-slate-600 text-slate-400 hover:border-slate-500'
             )}
           >
-            {t === 'static' ? 'Mensaje estático' : 'Generado por IA'}
+            {t === 'static' ? 'Static message' : 'AI-generated'}
           </button>
         ))}
       </div>
 
       {type === 'static' ? (
         <div>
-          <Label htmlFor="message">Mensaje de bienvenida</Label>
+          <Label htmlFor="message">Welcome message</Label>
           <Textarea
             id="message"
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="¡Hola! ¿En qué puedo ayudarte?"
+            placeholder="Hello! How can I help you?"
           />
         </div>
       ) : (
         <div>
-          <Label htmlFor="prompt">Prompt de personalidad</Label>
+          <Label htmlFor="prompt">Personality prompt</Label>
           <Textarea
             id="prompt"
             rows={5}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Eres un asistente amable para un portal inmobiliario. Genera un saludo cálido y breve..."
+            placeholder="You are a friendly assistant for a real estate portal. Generate a warm and brief greeting..."
           />
           <div className="mt-2 p-3 rounded-lg bg-slate-700/50 border border-slate-600 flex items-start gap-2">
             <Bot size={14} className="text-blue-400 mt-0.5 flex-shrink-0" />
             <p className="text-xs text-slate-400">
-              El LLM usará este prompt para generar un saludo único cada vez que inicie una sesión.
+              The LLM will use this prompt to generate a unique greeting each time a session starts.
             </p>
           </div>
         </div>
       )}
 
       <Button onClick={() => save(undefined as never)} loading={saving}>
-        Guardar greeting
+        Save greeting
       </Button>
 
       {/* Test simulator */}
       <div className="rounded-xl border border-slate-600 bg-slate-800/50 overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-700">
-          <p className="text-sm font-medium text-slate-300">Probar greeting</p>
+          <p className="text-sm font-medium text-slate-300">Test greeting</p>
           <Button variant="secondary" size="sm" loading={testing} onClick={handleTestGreeting}>
-            Iniciar sesión de prueba
+            Start test session
           </Button>
         </div>
 
         <div className="p-4 min-h-[120px] max-h-64 overflow-y-auto space-y-3">
           {testMessages.length === 0 && (
             <p className="text-xs text-slate-500 text-center py-4">
-              Clic en "Iniciar sesión" para ver el greeting
+              Click "Start test session" to see the greeting
             </p>
           )}
           {testMessages.map((msg, i) => (
@@ -200,7 +200,7 @@ export function Greeting() {
               value={testInput}
               onChange={(e) => setTestInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleTestSend()}
-              placeholder="Continúa la conversación..."
+              placeholder="Continue the conversation..."
               className="flex-1 text-xs bg-slate-800 border border-slate-600 rounded-lg px-3 py-2
                          text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             />

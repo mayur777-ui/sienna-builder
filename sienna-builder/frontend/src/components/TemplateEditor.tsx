@@ -153,7 +153,7 @@ export function TemplateEditor({
 
       {fields.length > 0 && (
         <p className="text-xs text-slate-500 mt-1">
-          Escribe <code className="text-amber-400">{'{'}</code> para autocompletar campos disponibles
+          Type <code className="text-amber-400">{'{'}</code> to autocomplete available fields
         </p>
       )}
     </div>

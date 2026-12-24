@@ -158,21 +158,21 @@ describe('aiService', () => {
 
   it('chatWithTools() does not duplicate the latest user message already present in history', async () => {
     mockCreateCompletion.mockResolvedValueOnce({
-      choices: [{ message: { role: 'assistant', content: '<think>ok</think>Hola!' } }],
+      choices: [{ message: { role: 'assistant', content: '<think>ok</think>Hello!' } }],
     });
 
     const reply = await chatWithTools(
-      'Hola',
-      [{ role: 'user', content: 'Hola' }],
+      'Hello',
+      [{ role: 'user', content: 'Hello' }],
       [],
       baseAiConfig
     );
 
-    expect(reply).toBe('Hola!');
+    expect(reply).toBe('Hello!');
     const sentMessages = mockCreateCompletion.mock.calls[0][0].messages;
     const userMessages = sentMessages.filter((m: { role: string }) => m.role === 'user');
     expect(userMessages).toHaveLength(1);
-    expect(userMessages[0].content).toBe('Hola');
+    expect(userMessages[0].content).toBe('Hello');
   });
 
   it('chatWithTools() stops after MAX_TOOL_ITERATIONS (10) and returns fallback message', async () => {
@@ -210,6 +210,6 @@ describe('aiService', () => {
     const reply = await chatWithTools('Loop forever', [], endpoints, baseAiConfig);
 
     expect(mockCreateCompletion).toHaveBeenCalledTimes(10);
-    expect(reply).toBe('Lo siento, no pude completar la operación dentro del límite de pasos.');
+    expect(reply).toBe('Sorry, I could not complete the operation within the step limit.');
   });
 });

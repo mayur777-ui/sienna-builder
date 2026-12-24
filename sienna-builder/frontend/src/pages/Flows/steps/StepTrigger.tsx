@@ -115,7 +115,7 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
 
   const handleGenerate = async () => {
     if (!flowId || !description) {
-      addToast('Guarda el paso 1 primero o el flujo no tiene descripción', 'error');
+      addToast('Save step 1 first or add a description to the flow', 'error');
       return;
     }
     setGenerating(true);
@@ -132,9 +132,9 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
         hasRefinements ? refinements : undefined
       );
       setValue('trigger_prompt', res.trigger_prompt);
-      addToast('Trigger generado', 'success');
+      addToast('Trigger generated', 'success');
     } catch {
-      addToast('Error al generar el trigger', 'error');
+      addToast('Error generating trigger', 'error');
     } finally {
       setGenerating(false);
     }
@@ -148,7 +148,7 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
       const res = await flowsApi.testTrigger(projectId, flowId, testMessage);
       setTestResult(res);
     } catch {
-      addToast('Error al probar el trigger', 'error');
+      addToast('Error testing trigger', 'error');
     } finally {
       setTesting(false);
     }
@@ -168,16 +168,16 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
             onClick={handleGenerate}
           >
             <Sparkles size={13} />
-            Generar con IA
+            Generate with AI
           </Button>
         </div>
         <Textarea
           rows={6}
-          placeholder="Activar este flujo cuando el usuario quiera buscar propiedades..."
+          placeholder="Activate this flow when the user wants to search for properties..."
           {...register('trigger_prompt')}
         />
         <p className="text-xs text-slate-500 mt-1">
-          Instrucción que el clasificador usa para decidir si este flujo aplica al mensaje del usuario.
+          Instruction used by the classifier to decide whether this flow applies to the user's message.
         </p>
       </div>
 
@@ -189,34 +189,34 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
           className="flex items-center gap-2 text-sm text-slate-300 hover:text-slate-100 transition-colors w-full text-left"
         >
           <span className="text-slate-500">{showRefinements ? '▾' : '▸'}</span>
-          Refinar con sugerencias
+          Refine with suggestions
         </button>
 
         {showRefinements && (
           <div className="space-y-4">
             <ChipGroup
-              label="También si..."
+              label="Also when..."
               items={refinements.also_when}
               onAdd={(v) => addChip('also_when', v)}
               onRemove={(i) => removeChip('also_when', i)}
-              placeholder="el usuario pregunta por precio..."
+              placeholder="the user asks about price..."
             />
             <ChipGroup
-              label="Excepto cuando..."
+              label="Except when..."
               items={refinements.except_when}
               onAdd={(v) => addChip('except_when', v)}
               onRemove={(i) => removeChip('except_when', i)}
-              placeholder="ya tiene un flujo activo..."
+              placeholder="there is already an active flow..."
             />
             <ChipGroup
-              label="No confundir con..."
+              label="Do not confuse with..."
               items={refinements.not_confuse_with}
               onAdd={(v) => addChip('not_confuse_with', v)}
               onRemove={(i) => removeChip('not_confuse_with', i)}
-              placeholder="consulta de precios de alquiler..."
+              placeholder="rental price inquiry..."
             />
             <p className="text-xs text-slate-500">
-              Presioná Enter o + para agregar cada chip. Se incluyen al generar el trigger.
+              Press Enter or + to add each chip. They are included when generating the trigger.
             </p>
           </div>
         )}
@@ -226,7 +226,7 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
       <div className="rounded-xl border border-slate-600 bg-slate-700/30 p-4 space-y-3">
         <p className="text-sm font-medium text-slate-300 flex items-center gap-2">
           <Play size={14} />
-          Probar trigger
+          Test trigger
         </p>
 
         <div className="flex gap-2">
@@ -234,7 +234,7 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
             value={testMessage}
             onChange={(e) => setTestMessage(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleTest()}
-            placeholder="Escribe un mensaje de ejemplo..."
+            placeholder="Type an example message..."
             className="flex-1 rounded-lg border border-slate-600 bg-slate-800 text-sm text-slate-100
                        px-3 py-2 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -246,13 +246,13 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
             disabled={!testMessage.trim() || !flowId}
             onClick={handleTest}
           >
-            {testing ? <Loader2 size={13} className="animate-spin" /> : 'Probar'}
+            {testing ? <Loader2 size={13} className="animate-spin" /> : 'Test'}
           </Button>
         </div>
 
         {!flowId && (
           <p className="text-xs text-amber-400">
-            Guarda el paso 1 primero para poder probar el trigger.
+            Save step 1 first to test the trigger.
           </p>
         )}
 
@@ -272,7 +272,7 @@ export function StepTrigger({ form, flowId }: StepTriggerProps) {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className={testResult.matched ? 'text-green-300' : 'text-red-300'}>
-                  {testResult.matched ? 'Activa este flujo' : 'No activa este flujo'}
+                  {testResult.matched ? 'Matches this flow' : 'Does not match this flow'}
                 </span>
                 <Badge variant={CONFIDENCE_BADGE[testResult.confidence]}>
                   {testResult.confidence}

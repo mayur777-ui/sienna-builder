@@ -249,20 +249,6 @@ To demonstrate the app locally using synthetic data:
 
 **Candidate evidence pending:** add the actual screenshots or recording link before submitting. A live LLM call requires a valid provider key.
 
----
-
-## 🔄 Upstream Attribution & Changes
-
-This project is based on [Jsequeirag/sienna-builder](https://github.com/Jsequeirag/sienna-builder) (MIT License © 2026 José Luis Sequeira G). Key modifications made in this branch (`FriggaSlice`):
-
-- **Repository Restructure:** Renamed `be/` → `backend/` and `fe/` → `frontend/`; removed unused `.skills/` and `widget/` directories.
-- **Backend Bug Fixes:** Fixed shadowed `GET /api/projects/:projectId/flows/stats` route order, preserved `source`/`static_value`/`missing_message` in `flows.schema.ts`, fixed duplicate user message & unbounded `while (true)` loop in `aiService.ts`, and added cascade delete + ObjectId validation + import key fallback in `projects.service.ts`.
-- **Frontend Bug Fixes:** Fixed `Dashboard` `DashboardData` type & `updatedAt` field mismatch, awaited `mutateAsync` in `FlowWizard`, invalidated `['projects']` on import in `ConfigAI`, synced project selection in `Simulator`, and resolved TypeScript strict-mode build errors.
-- **Testing:** Added Vitest + Supertest (`backend/`, 15 tests) and Vitest + Testing Library (`frontend/`, 10 tests).
-- **Review fixes (AI-assisted):** Restored the original MIT-licensed conversation Logs and ConversationDetail components required by existing router imports; pinned the Node/pnpm baseline and direct dependencies, regenerated lockfiles without relaxing release-age checks, and removed the stale frontend npm lockfile. These review fixes are separate from the candidate’s own Code0 activities.
-
----
-
 ## 🤖 AI Development Experience (Code0 VS Code Extension)
 
 > Document 3–5 specific tasks you personally ran using the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`frigga.code0`) before submitting:
@@ -270,57 +256,3 @@ This project is based on [Jsequeirag/sienna-builder](https://github.com/Jsequeir
 1. **Task 1 — [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
 2. **Task 2 — [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
 3. **Task 3 — [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
-
----
-
-## 🗺️ Roadmap
-
-The current release (**v1**) ships **structured Flows** (collect parameters → call an API → render) and the autonomous **Agent** mode. Upcoming versions expand the **kinds of data sources** a flow can query, so each use case gets the right pattern. Both will be modeled as a new `source_type` field on each flow.
-
-### v.2 — Semantic Match Flow
-
-For **free-form / fuzzy searches** that don't map to fixed columns — e.g. *"properties with 4 doors, a window, in Heredia"*.
-
-- New flow `source_type: semantic`
-- **Coarse filter** through the existing endpoint (e.g. `?city=heredia`) fetches candidates
-- An **AI search prompt** matches the user's natural-language query against those candidates
-- Injects the user message into the match prompt (today's AI prompt only sees endpoint data)
-- Reuses the AI response formatting
-- **Scale guardrail:** the coarse filter bounds how many candidates the AI evaluates, so the full dataset is never dumped into the prompt
-
-### v.3 — Document Knowledge (RAG)
-
-For **client-maintained knowledge** — a Google Drive document (PDF or Word) the customer updates without touching code.
-
-- New flow `source_type: document`
-- **Google Drive sync** with PDF / Word ingestion
-- **Chunking → embeddings → vector store**
-- Runtime: embed the query → **similarity search** → top-K passages → AI answer
-- **Re-sync** when the document changes (manual or scheduled)
-
-> ℹ️ v.3 is a self-contained RAG subsystem (ingestion, embeddings, vector store) and will be scoped as a separate phase.
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome. To keep the commit history clean and the activity graph consistent, follow these guidelines:
-
-- **Commit format:** [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`)
-- **Language:** English only, imperative mood (`add`, `fix`, `update` — not `added`, `fixed`)
-- **Frequency:** at least one meaningful commit per feature or bug fix — avoid squashing all work into a single commit at the end of a session
-- **Scope:** keep commits atomic — one logical change per commit
-
-```
-feat(flows): add priority reordering via drag and drop
-fix(chat): handle empty session_id in agent mode
-docs: update installation steps for Windows
-```
-
----
-
-## 📄 License
-
-MIT © 2026 [José Luis Sequeira G](https://github.com/Jsequeirag)
-
-MIT was chosen because it maximizes adoption: it is the most permissive widely-recognized license, allows unrestricted commercial use and self-hosting, and imposes no obligations beyond attribution. For a developer tool intended to be forked and extended, MIT lowers the barrier to entry more than any alternative (Apache 2.0 adds patent clauses; GPL forces derivative works to remain open source).

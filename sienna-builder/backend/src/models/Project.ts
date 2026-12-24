@@ -95,7 +95,7 @@ const ProjectSchema = new Schema<IProjectDocument>(
     external_endpoints: { type: [ExternalEndpointSchema], default: [] },
     greeting: {
       type: GreetingSchema,
-      default: { type: 'static', message: '¡Hola! ¿En qué puedo ayudarte?' },
+      default: { type: 'static', message: 'Hello! How can I help you?' },
     },
     default_endpoint_id: { type: String },
   },

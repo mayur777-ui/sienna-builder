@@ -16,10 +16,10 @@ import { useToastStore } from '../../store/useToastStore';
 import { Project } from '../../types';
 
 const schema = z.object({
-  name: z.string().min(1, 'Nombre requerido'),
-  api_key: z.string().min(1, 'API Key requerida'),
+  name: z.string().min(1, 'Name is required'),
+  api_key: z.string().min(1, 'API Key is required'),
   base_url: z.string().url().optional().or(z.literal('')),
-  model: z.string().min(1, 'Modelo requerido'),
+  model: z.string().min(1, 'Model is required'),
   temperature: z.coerce.number().min(0).max(2),
   same_model_for_all: z.boolean(),
   generator_model: z.string().optional(),
@@ -78,14 +78,14 @@ export function ConfigAI() {
     (data: FormData) => projectsApi.create(buildPayload(data)),
     [['projects']],
     {},
-    (p) => { setProject(p._id, p.name); addToast('Proyecto creado', 'success'); }
+    (p) => { setProject(p._id, p.name); addToast('Project created', 'success'); }
   );
 
   const { mutate: updateProject, isPending: updating } = useApiSend(
     (data: FormData) => projectsApi.update(projectId, buildPayload(data)),
     [['projects'], ['project', projectId]],
     {},
-    (p) => { setProject(p._id, p.name); addToast('Configuración guardada', 'success'); }
+    (p) => { setProject(p._id, p.name); addToast('Configuration saved', 'success'); }
   );
 
   const { mutate: testConn, isPending: testing } = useApiSend(
@@ -105,9 +105,9 @@ export function ConfigAI() {
       a.download = `${project?.name ?? 'project'}-export.json`;
       a.click();
       URL.revokeObjectURL(url);
-      addToast('Proyecto exportado', 'success');
+      addToast('Project exported', 'success');
     } catch {
-      addToast('Error al exportar', 'error');
+      addToast('Failed to export', 'error');
     }
   };
 
@@ -123,9 +123,9 @@ export function ConfigAI() {
         const data = JSON.parse(text) as Record<string, unknown>;
         await analyticsApi.importProject(data);
         await queryClient.invalidateQueries({ queryKey: ['projects'] });
-        addToast('Proyecto importado', 'success');
+        addToast('Project imported', 'success');
       } catch {
-        addToast('Error al importar el archivo', 'error');
+        addToast('Failed to import file', 'error');
       }
     };
     input.click();
@@ -143,17 +143,17 @@ export function ConfigAI() {
     <div className="p-6 max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold text-slate-100">
-          {projectId ? 'Configuración IA' : 'Crear proyecto'}
+          {projectId ? 'AI Configuration' : 'Create project'}
         </h1>
         {projectId && (
           <div className="flex gap-2">
             <Button variant="ghost" size="sm" onClick={handleExport}>
               <Download size={13} />
-              Exportar
+              Export
             </Button>
             <Button variant="ghost" size="sm" onClick={handleImport}>
               <Upload size={13} />
-              Importar
+              Import
             </Button>
           </div>
         )}
@@ -161,8 +161,8 @@ export function ConfigAI() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <Label htmlFor="name">Nombre del proyecto</Label>
-          <Input id="name" placeholder="Mi chatbot" {...register('name')} error={!!errors.name} />
+          <Label htmlFor="name">Project name</Label>
+          <Input id="name" placeholder="My chatbot" {...register('name')} error={!!errors.name} />
           <FormError>{errors.name?.message}</FormError>
         </div>
 
@@ -179,19 +179,19 @@ export function ConfigAI() {
         </div>
 
         <div>
-          <Label htmlFor="base_url">Base URL (opcional — Groq, Ollama, etc.)</Label>
+          <Label htmlFor="base_url">Base URL (optional — Groq, Ollama, etc.)</Label>
           <Input
             id="base_url"
             placeholder="https://api.groq.com/openai/v1"
             {...register('base_url')}
             error={!!errors.base_url}
           />
-          <p className="text-xs text-slate-500 mt-1">Dejar vacío para OpenAI directo.</p>
+          <p className="text-xs text-slate-500 mt-1">Leave empty for direct OpenAI.</p>
         </div>
 
         {/* Model selector */}
         <div>
-          <Label htmlFor="model">Modelo</Label>
+          <Label htmlFor="model">Model</Label>
           <Input
             id="model"
             placeholder="gpt-4o, llama-3.3-70b-versatile, …"
@@ -199,7 +199,7 @@ export function ConfigAI() {
             error={!!errors.model}
           />
           <p className="text-xs text-slate-500 mt-1">
-            Revisa los modelos disponibles en la documentación de tu proveedor.
+            Check available models in your provider&apos;s documentation.
           </p>
           <FormError>{errors.model?.message}</FormError>
         </div>
@@ -219,8 +219,8 @@ export function ConfigAI() {
             className="w-full h-1.5 rounded-full accent-blue-500 bg-slate-600 cursor-pointer"
           />
           <div className="flex justify-between text-xs text-slate-500 mt-0.5">
-            <span>0 — determinista</span>
-            <span>2 — creativo</span>
+            <span>0 — deterministic</span>
+            <span>2 — creative</span>
           </div>
         </div>
 
@@ -234,31 +234,31 @@ export function ConfigAI() {
           />
           <div>
             <Label htmlFor="same_model" className="mb-0">
-              Usar el mismo modelo para todo
+              Use the same model for everything
             </Label>
             <p className="text-xs text-slate-400">
-              Si lo desmarcas, puedes elegir un modelo diferente para generación de prompts.
+              If unchecked, you can choose a different model for prompt generation.
             </p>
           </div>
         </div>
 
         {!sameModelForAll && (
           <div>
-            <Label htmlFor="generator_model">Modelo para generación de prompts</Label>
+            <Label htmlFor="generator_model">Model for prompt generation</Label>
             <Input
               id="generator_model"
-              placeholder="nombre-del-modelo"
+              placeholder="model-name"
               {...register('generator_model')}
             />
             <p className="text-xs text-slate-500 mt-1">
-              Usado para: generar triggers, detectar competencia entre flujos.
+              Used for: generating triggers, detecting competition between flows.
             </p>
           </div>
         )}
 
         <div className="flex items-center gap-3 pt-2">
           <Button type="submit" loading={isPending}>
-            {projectId ? 'Guardar cambios' : 'Crear proyecto'}
+            {projectId ? 'Save changes' : 'Create project'}
           </Button>
           {projectId && (
             <Button
@@ -267,7 +267,7 @@ export function ConfigAI() {
               loading={testing}
               onClick={() => testConn(undefined as never)}
             >
-              Probar conexión
+              Test connection
             </Button>
           )}
         </div>
@@ -282,7 +282,7 @@ export function ConfigAI() {
           >
             {testResult.ok ? <CheckCircle size={15} /> : <XCircle size={15} />}
             {testResult.ok
-              ? `Conexión OK — respuesta: "${testResult.message}"`
+              ? `Connection OK — response: "${testResult.message}"`
               : testResult.message}
           </div>
         )}

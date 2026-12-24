@@ -29,10 +29,10 @@ export function Dashboard() {
       <div className="flex flex-col items-center justify-center h-full gap-4 text-text-muted">
         <Bot size={48} strokeWidth={1.5} />
         <div className="text-center">
-          <p className="text-lg font-medium text-text-strong">Ningún proyecto seleccionado</p>
-          <p className="text-sm mt-1">Selecciona un proyecto en el sidebar o crea uno nuevo.</p>
+          <p className="text-lg font-medium text-text-strong">No project selected</p>
+          <p className="text-sm mt-1">Select a project from the sidebar or create a new one.</p>
         </div>
-        <Button onClick={() => navigate('/config')}>Crear proyecto</Button>
+        <Button onClick={() => navigate('/config')}>Create project</Button>
       </div>
     );
   }
@@ -54,27 +54,27 @@ export function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
           icon={<MessageSquare size={20} className="text-accent" />}
-          label="Conversaciones"
+          label="Conversations"
           value={isPending ? '–' : m?.total_conversations ?? 0}
           sub="total"
         />
         <MetricCard
           icon={<TrendingUp size={20} className="text-success" />}
-          label="Hoy"
+          label="Today"
           value={isPending ? '–' : m?.today_conversations ?? 0}
-          sub="conversaciones"
+          sub="conversations"
         />
         <MetricCard
           icon={<Layers size={20} className="text-accent" />}
-          label="Flujos activos"
+          label="Active flows"
           value={isPending ? '–' : m?.active_flows ?? 0}
-          sub="configurados"
+          sub="configured"
         />
         <MetricCard
           icon={<Zap size={20} className="text-text-muted-2" />}
-          label="Flujo más activo"
-          value={isPending ? '–' : m?.most_active_flow?.name ?? 'Ninguno'}
-          sub={m?.most_active_flow ? `${m.most_active_flow.count} usos` : ''}
+          label="Most active flow"
+          value={isPending ? '–' : m?.most_active_flow?.name ?? 'None'}
+          sub={m?.most_active_flow ? `${m.most_active_flow.count} uses` : ''}
           isText
         />
       </div>
@@ -85,18 +85,18 @@ export function Dashboard() {
           <div className="flex items-center justify-between mb-4">
             <div className="space-y-1">
               <span className="ds-sec-label text-xs">— Activity</span>
-              <h2 className="ds-display text-sm">Últimas conversaciones</h2>
+              <h2 className="ds-display text-sm">Recent conversations</h2>
             </div>
             <button
               onClick={() => navigate('/logs')}
               className="text-xs text-accent hover:text-accent-55 transition-colors duration-200 flex items-center gap-1"
             >
-              Ver todos <ChevronRight size={12} />
+              View all <ChevronRight size={12} />
             </button>
           </div>
 
           {!m?.recent_conversations?.length ? (
-            <p className="text-sm text-text-muted py-4 text-center">Sin conversaciones aún</p>
+            <p className="text-sm text-text-muted py-4 text-center">No conversations yet</p>
           ) : (
             <ul className="space-y-2">
               {m.recent_conversations.map((c) => (
@@ -111,7 +111,7 @@ export function Dashboard() {
                     <span className="text-sm text-text">{c.session_id}</span>
                   </div>
                   <span className="text-xs text-text-muted">
-                    {new Date(c.updatedAt).toLocaleDateString('es-ES', {
+                    {new Date(c.updatedAt).toLocaleDateString('en-US', {
                       day: '2-digit',
                       month: 'short',
                     })}
@@ -127,13 +127,13 @@ export function Dashboard() {
           <div className="flex items-center justify-between mb-4">
             <div className="space-y-1">
               <span className="ds-sec-label text-xs">— Suggestions</span>
-              <h2 className="ds-display text-sm">Recomendaciones</h2>
+              <h2 className="ds-display text-sm">Recommendations</h2>
             </div>
           </div>
 
           {!suggestions.length ? (
             <p className="text-sm text-text-muted py-4 text-center">
-              Todo está en orden. No hay sugerencias.
+              Everything looks good. No suggestions.
             </p>
           ) : (
             <ul className="space-y-2">
@@ -156,25 +156,25 @@ export function Dashboard() {
       <section>
         <div className="space-y-2 mb-4">
           <span className="ds-sec-label text-xs">— Quick Actions</span>
-          <h2 className="ds-display text-sm">Acciones rápidas</h2>
+          <h2 className="ds-display text-sm">Quick actions</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <QuickAction
             icon={<Layers size={16} />}
-            label="Crear flujo"
-            description="Configurar un nuevo flujo"
+            label="Create flow"
+            description="Configure a new flow"
             onClick={() => navigate('/flows')}
           />
           <QuickAction
             icon={<Link2 size={16} />}
-            label="Agregar endpoint"
-            description="Conectar nueva API"
+            label="Add endpoint"
+            description="Connect new API"
             onClick={() => navigate('/endpoints')}
           />
           <QuickAction
             icon={<Bot size={16} />}
-            label="Probar chat"
-            description="Abrir simulador"
+            label="Test chat"
+            description="Open simulator"
             onClick={() => navigate('/simulator')}
           />
         </div>

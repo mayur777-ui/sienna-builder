@@ -18,8 +18,8 @@ const flowInputSchema = z.object({
 const flowOutputSchema = z.object({
   response_mode: z.enum(['static', 'ai']).default('static'),
   success_template: z.string().default('{{result}}'),
-  empty_template: z.string().default('No encontré resultados para tu búsqueda.'),
-  error_template: z.string().default('Ocurrió un error al procesar tu solicitud.'),
+  empty_template: z.string().default('No results found for your search.'),
+  error_template: z.string().default('An error occurred while processing your request.'),
   success_prompt: z.string().default(''),
   empty_prompt: z.string().default(''),
   response_endpoint_id: z.string().optional(),

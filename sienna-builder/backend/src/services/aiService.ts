@@ -189,7 +189,7 @@ export async function generateGreeting(prompt: string, aiConfig: IAiConfig): Pro
     ],
   });
 
-  return stripReasoning(completion.choices[0]?.message.content ?? '') || '¡Hola! ¿En qué puedo ayudarte?';
+  return stripReasoning(completion.choices[0]?.message.content ?? '') || 'Hello! How can I help you?';
 }
 
 /**
@@ -207,7 +207,7 @@ export async function generateFlowResponse(prompt: string, aiConfig: IAiConfig):
     max_tokens: 500,
     messages: [
       { role: 'system', content: prompt },
-      { role: 'user', content: 'Redactá la respuesta final para el usuario siguiendo las instrucciones.' },
+      { role: 'user', content: 'Write the final response for the user following the instructions.' },
     ],
   });
 
@@ -282,7 +282,7 @@ export async function chatWithTools(
   history: OpenAI.Chat.ChatCompletionMessageParam[],
   endpoints: IExternalEndpoint[],
   aiConfig: IAiConfig,
-  systemPrompt = 'Eres un asistente útil. Usa las herramientas disponibles para responder.'
+  systemPrompt = 'You are a helpful assistant. Use the available tools to answer.'
 ): Promise<string> {
   const client = buildClient(aiConfig);
   const { tools, toolMap } = endpointsToTools(endpoints);
@@ -335,7 +335,7 @@ export async function chatWithTools(
   }
 
   logger.warn({ model: aiConfig.model }, 'chatWithTools reached max tool iterations');
-  return 'Lo siento, no pude completar la operación dentro del límite de pasos.';
+  return 'Sorry, I could not complete the operation within the step limit.';
 }
 
 // ─── Phase 2: Trigger generation ─────────────────────────────────────────────
@@ -526,7 +526,7 @@ export function computeSuggestions(stats: StatsInput): Suggestion[] {
   if (stuckRate > 0.2) {
     suggestions.push({
       type: 'stuck_sessions',
-      message: `${Math.round(stuckRate * 100)}% de conversaciones quedan sin completarse. Revisá los mensajes de solicitud de parámetros.`,
+      message: `${Math.round(stuckRate * 100)}% of conversations are getting stuck. Review your parameter prompt messages.`,
       severity: stuckRate > 0.4 ? 'high' : 'medium',
     });
   }
@@ -536,7 +536,7 @@ export function computeSuggestions(stats: StatsInput): Suggestion[] {
   if (unhandledRate > 0.15) {
     suggestions.push({
       type: 'unhandled_intents',
-      message: `${Math.round(unhandledRate * 100)}% de mensajes no activan ningún flujo. Considerá agregar flujos o ajustar los triggers.`,
+      message: `${Math.round(unhandledRate * 100)}% of messages do not trigger any flow. Consider adding flows or adjusting triggers.`,
       severity: unhandledRate > 0.3 ? 'high' : 'medium',
     });
   }
@@ -548,7 +548,7 @@ export function computeSuggestions(stats: StatsInput): Suggestion[] {
         type: 'endpoint_error',
         flow_id: fe.flow_id,
         flow_name: fe.flow_name,
-        message: `El flujo "${fe.flow_name}" falla en el ${Math.round(errorRate * 100)}% de los casos al llamar el endpoint.`,
+        message: `Flow "${fe.flow_name}" fails ${Math.round(errorRate * 100)}% of the time when calling its endpoint.`,
         severity: 'high',
       });
     }

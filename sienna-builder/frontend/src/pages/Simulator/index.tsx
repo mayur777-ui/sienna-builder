@@ -56,7 +56,7 @@ export function Simulator() {
           setResult(result.state, result.debug);
         }
       } catch (err) {
-        if (!cancelled) addToast('Error al cargar el saludo', 'error');
+        if (!cancelled) addToast('Error loading greeting', 'error');
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -84,7 +84,7 @@ export function Simulator() {
       addMessage({ role: 'assistant', content: result.response });
       setResult(result.state, result.debug);
     } catch (err) {
-      addToast(err instanceof Error ? err.message : 'Error al enviar mensaje', 'error');
+      addToast(err instanceof Error ? err.message : 'Error sending message', 'error');
     } finally {
       setLoading(false);
     }
@@ -117,7 +117,7 @@ export function Simulator() {
         <div className="relative">
           <div className="flex items-center gap-2">
             <label htmlFor="project-select" className="text-xs text-text-muted-2">
-              Proyecto:
+              Project:
             </label>
             <div className="relative">
               <select
@@ -132,7 +132,7 @@ export function Simulator() {
                   'transition-colors duration-200 hover:border-border-soft'
                 )}
               >
-                <option value="">Seleccionar...</option>
+                <option value="">Select...</option>
                 {projects.map((p: Project) => (
                   <option key={p._id} value={p._id}>
                     {p.name}
@@ -153,7 +153,7 @@ export function Simulator() {
         {/* Chat — 60% */}
         <section
           className="flex flex-col w-[60%] border-r border-border"
-          aria-label="Panel de chat"
+          aria-label="Chat panel"
         >
           <ChatPanel
             messages={messages}
@@ -166,7 +166,7 @@ export function Simulator() {
         {/* Debug — 40% */}
         <aside
           className="w-[40%] bg-surface/50 overflow-hidden"
-          aria-label="Panel de debug"
+          aria-label="Debug panel"
         >
           <div className="px-4 py-3 border-b border-border">
             <h2 className="ds-sec-label text-xs">— Debug</h2>

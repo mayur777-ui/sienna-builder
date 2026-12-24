@@ -224,11 +224,11 @@ export async function previewResponse(
 
   try {
     const response = await generateFlowResponse(prompt, project.ai_config);
-    return { response, error: response ? undefined : 'La IA no devolvió contenido' };
+    return { response, error: response ? undefined : 'The AI did not return any content' };
   } catch (err) {
     return {
       response: '',
-      error: `No se pudo generar la respuesta: ${err instanceof Error ? err.message : String(err)}`,
+      error: `Failed to generate response: ${err instanceof Error ? err.message : String(err)}`,
     };
   }
 }

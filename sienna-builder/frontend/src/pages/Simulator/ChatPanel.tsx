@@ -38,7 +38,7 @@ export function ChatPanel({ messages, isLoading, onSend, disabled }: ChatPanelPr
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full gap-3 text-text-muted-2">
             <Bot size={40} strokeWidth={1.5} />
-            <p className="text-sm text-text-muted-2">Selecciona un proyecto y envía un mensaje para empezar.</p>
+            <p className="text-sm text-text-muted-2">Select a project and send a message to start.</p>
           </div>
         )}
 
@@ -69,7 +69,7 @@ export function ChatPanel({ messages, isLoading, onSend, disabled }: ChatPanelPr
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={disabled || isLoading}
-            placeholder={disabled ? 'Selecciona un proyecto primero...' : 'Escribe un mensaje... (Enter para enviar)'}
+            placeholder={disabled ? 'Select a project first...' : 'Type a message... (Enter to send)'}
             rows={2}
             className={cn(
               'flex-1 resize-none rounded-lg border px-3 py-2 text-sm',
@@ -88,7 +88,7 @@ export function ChatPanel({ messages, isLoading, onSend, disabled }: ChatPanelPr
               'hover:opacity-80 active:scale-95',
               (!input.trim() || isLoading || disabled) && 'opacity-50 cursor-not-allowed'
             )}
-            aria-label="Enviar mensaje"
+            aria-label="Send message"
           >
             {isLoading ? (
               <Loader2 size={16} className="animate-spin" />
@@ -133,7 +133,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       >
         <p className="whitespace-pre-wrap">{message.content}</p>
         <p className={cn('text-xs mt-1', isUser ? 'text-text-strong/80' : 'text-text-faint')}>
-          {message.timestamp.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}
+          {message.timestamp.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
         </p>
       </div>
     </div>

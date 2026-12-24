@@ -16,11 +16,11 @@ import { StepTemplates } from './steps/StepTemplates';
 import { cn } from '../../lib/utils/cn';
 
 const schema = z.object({
-  name: z.string().min(1, 'Nombre requerido'),
-  description: z.string().min(1, 'Descripción requerida'),
+  name: z.string().min(1, 'Name is required'),
+  description: z.string().min(1, 'Description is required'),
   active: z.boolean().default(true),
   priority: z.number().default(0),
-  trigger_prompt: z.string().min(1, 'Trigger prompt requerido'),
+  trigger_prompt: z.string().min(1, 'Trigger prompt is required'),
   endpoint_id: z.string().optional(),
   param_mapping: z.array(z.object({
     param_name: z.string().min(1),
@@ -34,8 +34,8 @@ const schema = z.object({
   output: z.object({
     response_mode: z.enum(['static', 'ai']).default('static'),
     success_template: z.string().default('{{result}}'),
-    empty_template: z.string().default('No encontré resultados para tu búsqueda.'),
-    error_template: z.string().default('Ocurrió un error al procesar tu solicitud.'),
+    empty_template: z.string().default('No results found for your search.'),
+    error_template: z.string().default('An error occurred while processing your request.'),
     success_prompt: z.string().default(''),
     empty_prompt: z.string().default(''),
     response_endpoint_id: z.string().optional(),
@@ -45,9 +45,9 @@ const schema = z.object({
 export type WizardData = z.infer<typeof schema>;
 
 const STEPS = [
-  { label: 'Info básica', key: 'info' },
+  { label: 'Basic info', key: 'info' },
   { label: 'Trigger', key: 'trigger' },
-  { label: 'Parámetros', key: 'params' },
+  { label: 'Parameters', key: 'params' },
   { label: 'Templates', key: 'templates' },
 ];
 
@@ -84,8 +84,8 @@ export function FlowWizard() {
       output: {
         response_mode: 'static',
         success_template: '{{result}}',
-        empty_template: 'No encontré resultados para tu búsqueda.',
-        error_template: 'Ocurrió un error al procesar tu solicitud.',
+        empty_template: 'No results found for your search.',
+        error_template: 'An error occurred while processing your request.',
         success_prompt: '',
         empty_prompt: '',
       },
@@ -111,8 +111,8 @@ export function FlowWizard() {
         output: {
           response_mode: existingFlow.output?.response_mode ?? 'static',
           success_template: existingFlow.output?.success_template ?? '{{result}}',
-          empty_template: existingFlow.output?.empty_template ?? 'No encontré resultados para tu búsqueda.',
-          error_template: existingFlow.output?.error_template ?? 'Ocurrió un error al procesar tu solicitud.',
+          empty_template: existingFlow.output?.empty_template ?? 'No results found for your search.',
+          error_template: existingFlow.output?.error_template ?? 'An error occurred while processing your request.',
           success_prompt: existingFlow.output?.success_prompt ?? '',
           empty_prompt: existingFlow.output?.empty_prompt ?? '',
           response_endpoint_id: existingFlow.output?.response_endpoint_id,
@@ -164,7 +164,7 @@ export function FlowWizard() {
     } else {
       // Final save
       await saveFlow(data);
-      addToast(isEdit ? 'Flujo actualizado' : 'Flujo creado', 'success');
+      addToast(isEdit ? 'Flow updated' : 'Flow created', 'success');
       navigate('/flows');
     }
   };
@@ -181,16 +181,16 @@ export function FlowWizard() {
             <span className="ds-sec-label text-xs">— Wizard</span>
           </div>
           <h1 className="ds-display text-h2">
-            {isEdit ? 'Editar flujo' : 'Nuevo flujo'}
+            {isEdit ? 'Edit flow' : 'New flow'}
           </h1>
         </div>
         <Button variant="ghost" size="sm" onClick={() => navigate('/flows')}>
-          <X size={14} /> Cancelar
+          <X size={14} /> Cancel
         </Button>
       </div>
 
       {/* Step indicators */}
-      <nav aria-label="Pasos del wizard">
+      <nav aria-label="Wizard steps">
         <ol className="flex items-center">
           {STEPS.map((step, idx) => (
             <li key={step.key} className="flex items-center flex-1 last:flex-none">
@@ -233,7 +233,7 @@ export function FlowWizard() {
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-amber-300 flex items-center gap-2">
               <AlertTriangle size={15} />
-              Posibles conflictos con otros flujos
+              Possible conflicts with other flows
             </p>
             <button onClick={() => setShowWarnings(false)} className="text-amber-400 hover:text-amber-200 transition-colors duration-200">
               <X size={14} />
@@ -241,10 +241,10 @@ export function FlowWizard() {
           </div>
           {competitionWarnings.map((w) => (
             <p key={w.flow_id} className="text-xs text-amber-300/80">
-              • Compite con <strong>"{w.flow_name}"</strong>: {w.reason}
+              • Competes with <strong>"{w.flow_name}"</strong>: {w.reason}
             </p>
           ))}
-          <p className="text-xs text-amber-400/60">Puedes continuar — es solo una advertencia.</p>
+          <p className="text-xs text-amber-400/60">You can continue — this is just a warning.</p>
         </div>
       )}
 
@@ -263,11 +263,11 @@ export function FlowWizard() {
           onClick={() => setCurrentStep((s) => s - 1)}
           disabled={!canGoBack}
         >
-          Atrás
+          Back
         </Button>
 
         <Button onClick={handleStepSave} loading={saving}>
-          {currentStep === STEPS.length - 1 ? 'Guardar flujo' : 'Guardar y continuar'}
+          {currentStep === STEPS.length - 1 ? 'Save flow' : 'Save & continue'}
         </Button>
       </div>
     </div>

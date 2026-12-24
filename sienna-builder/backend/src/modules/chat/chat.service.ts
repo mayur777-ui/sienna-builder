@@ -61,7 +61,7 @@ export async function handleMessage(
 
       if (!flow || !flow.active) {
         resetState(conversation);
-        responseText = 'El flujo anterior ya no está disponible. ¿En qué más puedo ayudarte?';
+        responseText = 'The previous flow is no longer available. How else can I help you?';
       } else {
         debug.matched_flow_id = flow._id.toString();
         debug.matched_flow_name = flow.name;
@@ -76,12 +76,12 @@ export async function handleMessage(
       });
 
       if (activeFlows.length === 0) {
-        responseText = 'No hay flujos configurados. Por favor configura el chatbot primero.';
+        responseText = 'No flows are configured yet. Please configure the chatbot first (or switch to Agent mode in Settings).';
       } else {
         const matchedFlowId = await evaluateTriggers(userMessage, activeFlows, project.ai_config);
 
         if (!matchedFlowId) {
-          responseText = 'No pude entender tu consulta. ¿Puedes reformularla?';
+          responseText = 'I could not understand your request. Could you please rephrase it?';
         } else {
           const flow = activeFlows.find((f) => f._id.toString() === matchedFlowId)!;
           debug.matched_flow_id = flow._id.toString();
@@ -96,7 +96,7 @@ export async function handleMessage(
   } catch (err) {
     logger.error({ err }, 'Error in chat service');
     if (err instanceof AppError) throw err;
-    responseText = 'Ocurrió un error inesperado. Por favor intenta de nuevo.';
+    responseText = 'An unexpected error occurred. Please try again.';
     debug.error = err instanceof Error ? err.message : String(err);
   }
 
@@ -142,13 +142,13 @@ export async function getGreeting(
       // break the greeting — log the real cause and fall back to a static message
       // so the bot always has something to say. The reason is surfaced via debug.
       logger.error({ err }, 'AI greeting generation failed — falling back to static greeting');
-      debug.error = `No se pudo generar el saludo con IA: ${
+      debug.error = `Failed to generate AI greeting: ${
         err instanceof Error ? err.message : String(err)
       }`;
-      greetingText = project.greeting.message ?? '¡Hola! ¿En qué puedo ayudarte?';
+      greetingText = project.greeting.message ?? 'Hello! How can I help you?';
     }
   } else {
-    greetingText = project.greeting.message ?? '¡Hola! ¿En qué puedo ayudarte?';
+    greetingText = project.greeting.message ?? 'Hello! How can I help you?';
   }
 
   await Message.create({
@@ -265,7 +265,7 @@ async function continueParamCollection(
 
   if (!flow.input) {
     resetState(conversation);
-    return { response: 'Flujo completado.', debug };
+    return { response: 'Flow completed.', debug };
   }
 
   const currentParamName = conversation.state.pending_params[0];
@@ -477,7 +477,7 @@ function getMissingRequired(
 function getQuestionFor(flow: IFlowDocument, paramName: string): string {
   const param = flow.input?.param_mapping.find((p) => p.param_name === paramName);
   // Prefer custom missing_message, fall back to field_label
-  return param?.missing_message || param?.field_label || `Por favor proporciona: ${paramName}`;
+  return param?.missing_message || param?.field_label || `Please provide: ${paramName}`;
 }
 
 function resetState(conversation: IConversationDocument): void {

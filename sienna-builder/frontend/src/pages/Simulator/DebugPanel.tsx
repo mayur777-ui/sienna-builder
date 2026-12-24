@@ -29,7 +29,7 @@ export function DebugPanel({
   return (
     <div className="flex flex-col h-full overflow-y-auto p-4 space-y-4 text-sm">
       {/* Session */}
-      <Section title="Sesión">
+      <Section title="Session">
         <div className="flex items-center justify-between gap-2">
           <code className="text-xs text-text bg-bg px-2 py-1 rounded font-mono truncate flex-1 border border-border">
             {sessionId}
@@ -37,7 +37,7 @@ export function DebugPanel({
           <button
             onClick={onReset}
             className="flex items-center gap-1.5 text-xs text-text-muted-2 hover:text-text transition-colors duration-200 flex-shrink-0"
-            aria-label="Nueva sesión"
+            aria-label="New session"
           >
             <RotateCcw size={13} />
             Reset
@@ -45,29 +45,29 @@ export function DebugPanel({
         </div>
         {projectName && (
           <p className="text-xs text-text-faint mt-1">
-            Proyecto: <span className="text-text-muted-2">{projectName}</span>
+            Project: <span className="text-text-muted-2">{projectName}</span>
           </p>
         )}
       </Section>
 
       {/* Active flow */}
-      <Section title="Flujo activo">
+      <Section title="Active flow">
         {activeFlowName ? (
           <span className="inline-flex items-center gap-1.5 bg-accent/20 text-accent border border-accent-55 rounded-full px-3 py-1 text-xs font-medium">
             <Zap size={11} />
             {activeFlowName}
           </span>
         ) : (
-          <span className="text-text-faint text-xs">Sin flujo activo</span>
+          <span className="text-text-faint text-xs">No active flow</span>
         )}
       </Section>
 
       {/* State */}
-      <Section title="Estado">
+      <Section title="State">
         <StepBadge step={step} />
         {pendingParams.length > 0 && (
           <div className="mt-2">
-            <p className="text-xs text-text-muted-2 mb-1">Parámetros pendientes:</p>
+            <p className="text-xs text-text-muted-2 mb-1">Pending parameters:</p>
             <div className="flex flex-wrap gap-1">
               {pendingParams.map((p) => (
                 <span
@@ -83,7 +83,7 @@ export function DebugPanel({
       </Section>
 
       {/* Collected params */}
-      <Section title="Parámetros extraídos">
+      <Section title="Extracted parameters">
         {Object.keys(collectedParams).length > 0 ? (
           <table className="w-full text-xs">
             <tbody>
@@ -96,12 +96,12 @@ export function DebugPanel({
             </tbody>
           </table>
         ) : (
-          <span className="text-text-faint text-xs">Ninguno aún</span>
+          <span className="text-text-faint text-xs">None yet</span>
         )}
       </Section>
 
       {/* Endpoint response */}
-      <Section title="Respuesta del endpoint">
+      <Section title="Endpoint response">
         {debug?.endpoint_response !== undefined && debug.endpoint_response !== null ? (
           <pre className="text-xs bg-bg rounded p-3 overflow-x-auto text-success max-h-48 overflow-y-auto border border-border">
             {JSON.stringify(debug.endpoint_response, null, 2)}
@@ -109,19 +109,19 @@ export function DebugPanel({
         ) : debug?.error ? (
           <p className="text-xs text-red-400">{debug.error}</p>
         ) : (
-          <span className="text-text-faint text-xs">Sin datos</span>
+          <span className="text-text-faint text-xs">No data</span>
         )}
       </Section>
 
-      {/* Prompt usado (debug) */}
+      {/* Prompt used (debug) */}
       {triggerPromptUsed && (
-        <Section title="Prompt usado">
+        <Section title="Prompt used">
           <button
             onClick={() => setShowPrompt((s) => !s)}
             className="flex items-center gap-1 text-xs text-text-muted-2 hover:text-text transition-colors duration-200"
           >
             {showPrompt ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
-            {showPrompt ? 'Ocultar' : 'Mostrar trigger condition'}
+            {showPrompt ? 'Hide' : 'Show trigger condition'}
           </button>
           {showPrompt && (
             <pre className="mt-2 text-xs bg-bg rounded p-3 overflow-x-auto text-text-muted-2 max-h-48 overflow-y-auto whitespace-pre-wrap border border-border">
@@ -145,8 +145,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function StepBadge({ step }: { step: string }) {
   const map: Record<string, { label: string; color: string }> = {
-    idle: { label: 'Inactivo', color: 'text-text-muted-2' },
-    collecting_params: { label: 'Recolectando parámetros', color: 'text-amber-300' },
+    idle: { label: 'Idle', color: 'text-text-muted-2' },
+    collecting_params: { label: 'Collecting parameters', color: 'text-amber-300' },
   };
   const config = map[step] ?? { label: step, color: 'text-text-muted-2' };
 

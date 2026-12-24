@@ -16,10 +16,10 @@ interface StepParamsProps {
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  user_input: 'Parámetro de búsqueda',
-  static: 'Dato estático (fijo)',
-  context: 'Del contexto (sesión)',
-  ignore: 'Ignorar',
+  user_input: 'Search parameter',
+  static: 'Static value (fixed)',
+  context: 'From context (session)',
+  ignore: 'Ignore',
 };
 
 export function StepParams({ form }: StepParamsProps) {
@@ -66,9 +66,9 @@ export function StepParams({ form }: StepParamsProps) {
   return (
     <div className="space-y-5">
       <div>
-        <Label htmlFor="endpoint_id">Endpoint externo (opcional)</Label>
+        <Label htmlFor="endpoint_id">External endpoint (optional)</Label>
         <Select id="endpoint_id" {...register('endpoint_id')}>
-          <option value="">Sin endpoint — flujo de texto simple</option>
+          <option value="">No endpoint — simple text flow</option>
           {endpoints.map((ep) => (
             <option key={ep._id} value={ep._id}>
               {ep.name} ({ep.method}
@@ -78,9 +78,9 @@ export function StepParams({ form }: StepParamsProps) {
           ))}
         </Select>
         <p className="text-xs text-slate-500 mt-1">
-          Si seleccionas un endpoint, el flujo recolectará parámetros y llamará esa API.
+          If you select an endpoint, the flow will collect parameters and call that API.
           {endpoints.length === 0 && (project?.external_endpoints?.length ?? 0) > 0 && (
-            <span className="text-amber-400"> No hay endpoints de tipo request disponibles.</span>
+            <span className="text-amber-400"> No request-type endpoints available.</span>
           )}
         </p>
       </div>
@@ -88,20 +88,20 @@ export function StepParams({ form }: StepParamsProps) {
       {selectedEndpointId && (
         <div>
           <div className="flex items-center justify-between mb-3">
-            <Label>Mapeo de parámetros</Label>
+            <Label>Parameter mapping</Label>
             <button
               type="button"
               onClick={addParam}
               className="text-xs text-blue-400 hover:underline flex items-center gap-1"
             >
               <Plus size={11} />
-              Agregar parámetro
+              Add parameter
             </button>
           </div>
 
           {fields.length === 0 ? (
             <p className="text-xs text-slate-500 py-3 text-center border border-dashed border-slate-700 rounded-lg">
-              Sin parámetros — el endpoint se llamará sin datos del usuario
+              No parameters — the endpoint will be called without user data
             </p>
           ) : (
             <div className="space-y-2">
@@ -126,7 +126,7 @@ export function StepParams({ form }: StepParamsProps) {
                           className="text-xs py-1.5"
                         />
                         <Input
-                          placeholder="Pregunta al usuario"
+                          placeholder="Question for user"
                           {...register(`param_mapping.${i}.field_label`)}
                           className="text-xs py-1.5"
                         />
@@ -134,10 +134,10 @@ export function StepParams({ form }: StepParamsProps) {
                           {...register(`param_mapping.${i}.source`)}
                           className="text-xs py-1.5"
                         >
-                          <option value="user_input">Búsqueda</option>
-                          <option value="static">Estático</option>
-                          <option value="context">Contexto</option>
-                          <option value="ignore">Ignorar</option>
+                          <option value="user_input">Search</option>
+                          <option value="static">Static</option>
+                          <option value="context">Context</option>
+                          <option value="ignore">Ignore</option>
                         </Select>
                       </div>
 
@@ -145,7 +145,7 @@ export function StepParams({ form }: StepParamsProps) {
                         type="button"
                         onClick={() => setExpanded(isExpanded ? null : i)}
                         className="p-1.5 text-slate-400 hover:text-slate-200 transition-colors"
-                        aria-label={isExpanded ? 'Colapsar' : 'Expandir opciones'}
+                        aria-label={isExpanded ? 'Collapse' : 'Expand options'}
                       >
                         {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                       </button>
@@ -154,7 +154,7 @@ export function StepParams({ form }: StepParamsProps) {
                         type="button"
                         onClick={() => removeParam(i)}
                         className="p-1.5 text-slate-400 hover:text-red-400 transition-colors"
-                        aria-label="Eliminar parámetro"
+                        aria-label="Delete parameter"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -165,7 +165,7 @@ export function StepParams({ form }: StepParamsProps) {
                       <div className="px-3 pb-3 space-y-3 border-t border-slate-700 pt-3">
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label className="text-xs">Tipo de dato</Label>
+                            <Label className="text-xs">Data type</Label>
                             <Select {...register(`param_mapping.${i}.type`)} className="text-xs py-1.5">
                               <option value="string">string</option>
                               <option value="number">number</option>
@@ -174,8 +174,8 @@ export function StepParams({ form }: StepParamsProps) {
                             </Select>
                             {watch(`param_mapping.${i}.type`) === 'array' && (
                               <p className="text-xs text-blue-300/80 mt-1">
-                                • GET (query): Se convierte a "pool,gym"
-                                • POST (body): Se envía como ["pool", "gym"]
+                                • GET (query): Converted to "pool,gym"
+                                • POST (body): Sent as ["pool", "gym"]
                               </p>
                             )}
                           </div>
@@ -187,16 +187,16 @@ export function StepParams({ form }: StepParamsProps) {
                               id={`required-${i}`}
                             />
                             <label htmlFor={`required-${i}`} className="text-xs text-slate-300 cursor-pointer">
-                              Requerido
+                              Required
                             </label>
                           </div>
                         </div>
 
                         {source === 'static' && (
                           <div>
-                            <Label className="text-xs">Valor estático</Label>
+                            <Label className="text-xs">Static value</Label>
                             <Input
-                              placeholder="Valor fijo que se enviará siempre"
+                              placeholder="Fixed value that will always be sent"
                               {...register(`param_mapping.${i}.static_value`)}
                               className="text-xs py-1.5"
                             />
@@ -205,14 +205,14 @@ export function StepParams({ form }: StepParamsProps) {
 
                         {source !== 'ignore' && source !== 'static' && (
                           <div>
-                            <Label className="text-xs">Mensaje cuando falta este dato</Label>
+                            <Label className="text-xs">Message when this value is missing</Label>
                             <Input
-                              placeholder={`¿Cuál es el valor de ${watch(`param_mapping.${i}.param_name`) || 'este campo'}?`}
+                              placeholder={`What is the value of ${watch(`param_mapping.${i}.param_name`) || 'this field'}?`}
                               {...register(`param_mapping.${i}.missing_message`)}
                               className="text-xs py-1.5"
                             />
                             <p className="text-xs text-slate-500 mt-0.5">
-                              Si vacío, se usa la "Pregunta al usuario". Permite personalizar el mensaje del bot.
+                              If empty, "Question for user" is used. Allows customizing the bot message.
                             </p>
                           </div>
                         )}
@@ -223,17 +223,17 @@ export function StepParams({ form }: StepParamsProps) {
                           </strong>{' '}
                           {source === 'user_input' && (
                             <>
-                              Se extrae del mensaje del usuario con IA.
+                              Extracted from the user's message with AI.
                               {watch(`param_mapping.${i}.type`) === 'array' && (
                                 <span className="text-blue-300/80">
-                                  {' '}→ Si el usuario dice "pool, gym y wifi", la IA extraerá: <code className="text-xs bg-slate-700 px-1">["pool", "gym", "wifi"]</code>
+                                  {' '}→ If the user says "pool, gym and wifi", the AI will extract: <code className="text-xs bg-slate-700 px-1">["pool", "gym", "wifi"]</code>
                                 </span>
                               )}
                             </>
                           )}
-                          {source === 'static' && 'Siempre se envía con el valor fijo definido arriba.'}
-                          {source === 'context' && 'Se hereda del contexto de la sesión.'}
-                          {source === 'ignore' && 'No se incluye en la llamada al endpoint.'}
+                          {source === 'static' && 'Always sent with the fixed value defined above.'}
+                          {source === 'context' && 'Inherited from the session context.'}
+                          {source === 'ignore' && 'Not included in the endpoint call.'}
                         </p>
                       </div>
                     )}

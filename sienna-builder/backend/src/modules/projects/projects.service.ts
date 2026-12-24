@@ -79,7 +79,7 @@ export async function addEndpoint(projectId: string, endpointDto: Record<string,
   // GET requires category to be specified
   if (endpoint.method === 'GET' && !endpoint.category) {
     throw new AppError(
-      'Para endpoints GET, debes especificar la categoría (request o response)',
+      'For GET endpoints, you must specify the category (request or response)',
       400,
       'MISSING_CATEGORY'
     );
@@ -88,7 +88,7 @@ export async function addEndpoint(projectId: string, endpointDto: Record<string,
   // GET + request requires params_type
   if (endpoint.method === 'GET' && endpoint.category === 'request' && !endpoint.params_type) {
     throw new AppError(
-      'Para endpoints GET de tipo request, debes especificar el tipo de parámetros (query o path)',
+      'For GET endpoints of type request, you must specify the parameter type (query or path)',
       400,
       'MISSING_PARAMS_TYPE'
     );
@@ -116,7 +116,7 @@ export async function updateEndpoint(projectId: string, endpointId: string, dto:
   // GET requires category to be specified
   if (updatedEndpoint.method === 'GET' && !updatedEndpoint.category) {
     throw new AppError(
-      'Para endpoints GET, debes especificar la categoría (request o response)',
+      'For GET endpoints, you must specify the category (request or response)',
       400,
       'MISSING_CATEGORY'
     );
@@ -125,7 +125,7 @@ export async function updateEndpoint(projectId: string, endpointId: string, dto:
   // GET + request requires params_type
   if (updatedEndpoint.method === 'GET' && updatedEndpoint.category === 'request' && !updatedEndpoint.params_type) {
     throw new AppError(
-      'Para endpoints GET de tipo request, debes especificar el tipo de parámetros (query o path)',
+      'For GET endpoints of type request, you must specify the parameter type (query or path)',
       400,
       'MISSING_PARAMS_TYPE'
     );
@@ -254,7 +254,7 @@ export async function getSuggestions(projectId: string): Promise<Suggestion[]> {
     Message.countDocuments({
       conversation_id: { $in: convIds },
       role: 'assistant',
-      content: { $regex: 'No pude entender', $options: 'i' },
+      content: { $regex: 'could not understand|No pude entender', $options: 'i' },
     }),
   ]);
 

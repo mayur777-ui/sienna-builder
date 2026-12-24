@@ -34,8 +34,8 @@ describe('Dashboard', () => {
 
   it('renders empty state when no project is selected', () => {
     renderDashboard();
-    expect(screen.getByText('Ningún proyecto seleccionado')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Crear proyecto' })).toBeInTheDocument();
+    expect(screen.getByText('No project selected')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create project' })).toBeInTheDocument();
   });
 
   it('renders dashboard metrics and suggestions when project is selected', async () => {
@@ -46,13 +46,13 @@ describe('Dashboard', () => {
       today_conversations: 5,
       total_messages: 120,
       active_flows: 3,
-      most_active_flow: { _id: 'f1', name: 'Soporte', count: 18 },
+      most_active_flow: { _id: 'f1', name: 'Support', count: 18 },
       recent_conversations: [
         { _id: 'c1', session_id: 'sess-123', state: { step: 'idle' }, updatedAt: '2026-01-01T10:00:00Z' },
       ],
     });
     vi.mocked(analyticsApi.suggestions).mockResolvedValue([
-      { type: 'missing_flow', message: 'Agrega un flujo de bienvenida', severity: 'medium' },
+      { type: 'missing_flow', message: 'Add a welcome flow', severity: 'medium' },
     ]);
 
     renderDashboard();
@@ -62,8 +62,8 @@ describe('Dashboard', () => {
     });
     expect(screen.getByText('5')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
-    expect(screen.getByText('Soporte')).toBeInTheDocument();
+    expect(screen.getByText('Support')).toBeInTheDocument();
     expect(screen.getByText('sess-123')).toBeInTheDocument();
-    expect(screen.getByText('Agrega un flujo de bienvenida')).toBeInTheDocument();
+    expect(screen.getByText('Add a welcome flow')).toBeInTheDocument();
   });
 });

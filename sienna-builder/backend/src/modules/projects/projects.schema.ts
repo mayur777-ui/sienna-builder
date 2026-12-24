@@ -37,7 +37,7 @@ export const createProjectSchema = z.object({
   mode: z.enum(['flows', 'agent']).default('flows'),
   ai_config: aiConfigSchema,
   external_endpoints: z.array(externalEndpointSchema).default([]),
-  greeting: greetingSchema.default({ type: 'static', message: '¡Hola! ¿En qué puedo ayudarte?' }),
+  greeting: greetingSchema.default({ type: 'static', message: 'Hello! How can I help you?' }),
 });
 
 export const updateProjectSchema = createProjectSchema.partial().extend({

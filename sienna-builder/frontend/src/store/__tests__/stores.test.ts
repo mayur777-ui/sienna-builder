@@ -30,7 +30,7 @@ describe('useSimulatorStore', () => {
 
   it('sets project and resets messages/session', () => {
     const initialSession = useSimulatorStore.getState().sessionId;
-    useSimulatorStore.getState().addMessage({ role: 'user', content: 'Hola' });
+    useSimulatorStore.getState().addMessage({ role: 'user', content: 'Hello' });
     expect(useSimulatorStore.getState().messages).toHaveLength(1);
 
     useSimulatorStore.getState().setProject('proj-2');

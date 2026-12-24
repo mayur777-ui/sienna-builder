@@ -15,10 +15,10 @@ export function StepInfo({ form }: StepInfoProps) {
   return (
     <div className="space-y-4">
       <div>
-        <Label htmlFor="name">Nombre del flujo</Label>
+        <Label htmlFor="name">Flow name</Label>
         <Input
           id="name"
-          placeholder="Búsqueda de propiedades"
+          placeholder="Property search"
           {...register('name')}
           error={!!errors.name}
         />
@@ -26,29 +26,29 @@ export function StepInfo({ form }: StepInfoProps) {
       </div>
 
       <div>
-        <Label htmlFor="description">Descripción</Label>
+        <Label htmlFor="description">Description</Label>
         <Textarea
           id="description"
           rows={3}
-          placeholder="Este flujo permite buscar propiedades según ubicación y habitaciones..."
+          placeholder="This flow searches for properties based on location and bedrooms..."
           {...register('description')}
           error={!!errors.description}
         />
         <FormError>{errors.description?.message}</FormError>
         <p className="text-xs text-slate-500 mt-1">
-          Se usará en el paso siguiente para generar el trigger prompt con IA.
+          Will be used in the next step to generate the trigger prompt with AI.
         </p>
       </div>
 
       <div className="flex items-center gap-4">
         <div className="flex-1">
-          <Label htmlFor="priority">Prioridad</Label>
+          <Label htmlFor="priority">Priority</Label>
           <Input
             id="priority"
             type="number"
             {...register('priority', { valueAsNumber: true })}
           />
-          <p className="text-xs text-slate-500 mt-1">Menor número = mayor prioridad.</p>
+          <p className="text-xs text-slate-500 mt-1">Lower number = higher priority.</p>
         </div>
 
         <div className="flex items-center gap-2 pt-5">
@@ -59,7 +59,7 @@ export function StepInfo({ form }: StepInfoProps) {
             className="w-4 h-4 rounded accent-blue-500"
           />
           <Label htmlFor="active" className="mb-0 cursor-pointer">
-            Flujo activo
+            Active flow
           </Label>
         </div>
       </div>

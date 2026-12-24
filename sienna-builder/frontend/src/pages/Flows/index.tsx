@@ -46,14 +46,14 @@ export function FlowsList() {
     (id: string) => flowsApi.toggle(projectId, id),
     [['flows', projectId]],
     {},
-    () => addToast('Estado actualizado', 'success')
+    () => addToast('Status updated', 'success')
   );
 
   const { mutate: deleteFlow } = useApiSend(
     (id: string) => flowsApi.delete(projectId, id),
     [['flows', projectId]],
     {},
-    () => { setConfirmDelete(null); addToast('Flujo eliminado', 'success'); }
+    () => { setConfirmDelete(null); addToast('Flow deleted', 'success'); }
   );
 
   const { mutate: reorder } = useApiSend(
@@ -65,7 +65,7 @@ export function FlowsList() {
     (id: string) => flowsApi.duplicate(projectId, id),
     [['flows', projectId]],
     {},
-    () => addToast('Flujo duplicado', 'success')
+    () => addToast('Flow duplicated', 'success')
   );
 
   const moveUp = (idx: number) => {
@@ -82,7 +82,7 @@ export function FlowsList() {
     reorder(newOrder.map((f) => f._id));
   };
 
-  if (!projectId) return <p className="p-6 text-text-muted">Selecciona un proyecto primero.</p>;
+  if (!projectId) return <p className="p-6 text-text-muted">Select a project first.</p>;
 
   return (
     <div className="p-6 space-y-5">
@@ -93,11 +93,11 @@ export function FlowsList() {
             <div className="w-1 h-8 bg-accent" />
             <span className="ds-sec-label text-xs">— Automation</span>
           </div>
-          <h1 className="ds-display text-h2">Flujos</h1>
+          <h1 className="ds-display text-h2">Flows</h1>
         </div>
         <Button onClick={() => navigate('/flows/new')} size="sm">
           <Plus size={14} />
-          Nuevo flujo
+          New flow
         </Button>
       </div>
 
@@ -110,9 +110,9 @@ export function FlowsList() {
       {!isPending && (flows as Flow[]).length === 0 && (
         <div className="flex flex-col items-center gap-3 py-16 text-text-muted">
           <Layers size={40} strokeWidth={1.5} />
-          <p className="text-sm font-medium text-text">Sin flujos configurados</p>
+          <p className="text-sm font-medium text-text">No flows configured</p>
           <button onClick={() => navigate('/flows/new')} className="text-sm text-accent hover:text-accent-55 transition-colors duration-200">
-            Crear el primero
+            Create the first one
           </button>
         </div>
       )}
@@ -136,7 +136,7 @@ export function FlowsList() {
                     onClick={() => moveUp(idx)}
                     disabled={idx === 0}
                     className="p-0.5 text-text-faint hover:text-text-muted-2 disabled:opacity-20 transition-colors duration-200"
-                    aria-label="Subir prioridad"
+                    aria-label="Move up"
                   >
                     <ChevronUp size={14} />
                   </button>
@@ -144,7 +144,7 @@ export function FlowsList() {
                     onClick={() => moveDown(idx)}
                     disabled={idx === (flows as Flow[]).length - 1}
                     className="p-0.5 text-text-faint hover:text-text-muted-2 disabled:opacity-20 transition-colors duration-200"
-                    aria-label="Bajar prioridad"
+                    aria-label="Move down"
                   >
                     <ChevronDown size={14} />
                   </button>
@@ -155,12 +155,12 @@ export function FlowsList() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="text-sm font-medium text-text truncate">{flow.name}</p>
                     <Badge variant={flow.active ? 'success' : 'ghost'}>
-                      {flow.active ? 'activo' : 'inactivo'}
+                      {flow.active ? 'active' : 'inactive'}
                     </Badge>
                     {stat && stat.activations > 0 && (
                       <span className="inline-flex items-center gap-1 text-xs text-text-muted-2">
                         <Zap size={10} className="text-accent" />
-                        {stat.activations} usos · {stat.success_rate}% éxito
+                        {stat.activations} uses · {stat.success_rate}% success
                       </span>
                     )}
                   </div>
@@ -172,7 +172,7 @@ export function FlowsList() {
                   <button
                     onClick={() => toggleFlow(flow._id)}
                     className="p-1.5 rounded-md text-text-muted-2 hover:bg-bg hover:text-text transition-colors duration-200"
-                    aria-label={`${flow.active ? 'Desactivar' : 'Activar'} ${flow.name}`}
+                    aria-label={`${flow.active ? 'Deactivate' : 'Activate'} ${flow.name}`}
                   >
                     {flow.active
                       ? <ToggleRight size={16} className="text-success" />
@@ -182,7 +182,7 @@ export function FlowsList() {
                   <button
                     onClick={() => navigate(`/flows/${flow._id}`)}
                     className="p-1.5 rounded-md text-text-muted-2 hover:bg-bg hover:text-text transition-colors duration-200"
-                    aria-label={`Editar ${flow.name}`}
+                    aria-label={`Edit ${flow.name}`}
                   >
                     <Edit2 size={14} />
                   </button>
@@ -190,19 +190,19 @@ export function FlowsList() {
                   <button
                     onClick={() => duplicate(flow._id)}
                     className="p-1.5 rounded-md text-text-muted-2 hover:bg-bg hover:text-text transition-colors duration-200"
-                    aria-label={`Duplicar ${flow.name}`}
+                    aria-label={`Duplicate ${flow.name}`}
                   >
                     <Copy size={14} />
                   </button>
 
                   {confirmDelete === flow._id ? (
                     <div className="flex items-center gap-2 ml-1">
-                      <span className="text-xs text-text-muted-2">¿Eliminar?</span>
+                      <span className="text-xs text-text-muted-2">Delete?</span>
                       <button
                         onClick={() => deleteFlow(flow._id)}
                         className="text-xs text-red-400 font-medium hover:underline"
                       >
-                        Sí
+                        Yes
                       </button>
                       <button
                         onClick={() => setConfirmDelete(null)}
@@ -215,7 +215,7 @@ export function FlowsList() {
                     <button
                       onClick={() => setConfirmDelete(flow._id)}
                       className="p-1.5 rounded-md text-text-muted-2 hover:bg-red-900/20 hover:text-red-400 transition-colors duration-200"
-                      aria-label={`Eliminar ${flow.name}`}
+                      aria-label={`Delete ${flow.name}`}
                     >
                       <Trash2 size={14} />
                     </button>

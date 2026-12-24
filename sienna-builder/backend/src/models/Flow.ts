@@ -71,8 +71,8 @@ const FlowOutputSchema = new Schema<IFlowOutput>(
   {
     response_mode: { type: String, enum: ['static', 'ai'], default: 'static' },
     success_template: { type: String, default: '{{result}}' },
-    empty_template: { type: String, default: 'No encontré resultados para tu búsqueda.' },
-    error_template: { type: String, default: 'Ocurrió un error al procesar tu solicitud.' },
+    empty_template: { type: String, default: 'No results found for your search.' },
+    error_template: { type: String, default: 'An error occurred while processing your request.' },
     success_prompt: { type: String, default: '' },
     empty_prompt: { type: String, default: '' },
     response_endpoint_id: { type: Schema.Types.ObjectId },

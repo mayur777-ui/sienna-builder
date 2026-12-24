@@ -12,13 +12,13 @@ import { Project } from '../types';
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/simulator', icon: Bot, label: 'Simulador' },
+  { to: '/simulator', icon: Bot, label: 'Simulator' },
 ];
 
 const configItems = [
-  { to: '/config', icon: Settings, label: 'Config IA' },
+  { to: '/config', icon: Settings, label: 'AI Config' },
   { to: '/endpoints', icon: Link2, label: 'Endpoints' },
-  { to: '/flows', icon: Layers, label: 'Flujos' },
+  { to: '/flows', icon: Layers, label: 'Flows' },
   { to: '/greeting', icon: MessageCircle, label: 'Greeting' },
 ];
 
@@ -68,7 +68,7 @@ export function MainLayout({ children }: MainLayoutProps) {
                          text-xs text-text pl-2.5 pr-6 py-1.5 cursor-pointer
                          focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent-33"
             >
-              <option value="">Seleccionar proyecto...</option>
+              <option value="">Select project...</option>
               {projects.map((p: Project) => (
                 <option key={p._id} value={p._id}>
                   {p.name}
@@ -88,7 +88,7 @@ export function MainLayout({ children }: MainLayoutProps) {
                          text-accent hover:text-accent-55 transition-colors duration-200"
             >
               <Plus size={11} />
-              Nuevo proyecto
+              New project
             </button>
           )}
 
@@ -100,9 +100,9 @@ export function MainLayout({ children }: MainLayoutProps) {
         {/* Navigation */}
         <div className="flex-1 overflow-y-auto py-3 space-y-0.5 px-2">
           <NavSection items={navItems} />
-          <SectionDivider label="Configuración" />
+          <SectionDivider label="Configuration" />
           <NavSection items={configItems} />
-          <SectionDivider label="Análisis" />
+          <SectionDivider label="Analytics" />
           <NavSection items={analysisItems} />
         </div>
       </nav>

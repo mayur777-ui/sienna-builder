@@ -87,7 +87,7 @@ export function Endpoints() {
     {},
     () => {
       setEditing(null);
-      addToast(editing === 'new' ? 'Endpoint creado' : 'Endpoint actualizado', 'success');
+      addToast(editing === 'new' ? 'Endpoint created' : 'Endpoint updated', 'success');
     }
   );
 
@@ -95,7 +95,7 @@ export function Endpoints() {
     (endpointId: string) => projectsApi.deleteEndpoint(projectId, endpointId),
     [['project', projectId]],
     {},
-    () => addToast('Endpoint eliminado', 'success')
+    () => addToast('Endpoint deleted', 'success')
   );
 
   const { mutate: setDefault, isPending: settingDefault } = useApiSend(
@@ -103,7 +103,7 @@ export function Endpoints() {
       projectsApi.setDefaultEndpoint(projectId, makeDefault ? endpointId : null),
     [['project', projectId]],
     {},
-    () => addToast('Endpoint por defecto actualizado', 'success')
+    () => addToast('Default endpoint updated', 'success')
   );
 
   const handleEdit = (ep: ExternalEndpoint) => {
@@ -132,9 +132,9 @@ export function Endpoints() {
     try {
       const result = await analyticsApi.discoverEndpoint(projectId, editing);
       setDiscoveredFields(result.fields);
-      addToast(`${result.fields.length} campos detectados`, 'success');
+      addToast(`${result.fields.length} fields detected`, 'success');
     } catch {
-      addToast('Error al descubrir campos', 'error');
+      addToast('Failed to discover fields', 'error');
     } finally {
       setDiscovering(false);
     }
@@ -150,12 +150,12 @@ export function Endpoints() {
       }))
     );
     setDiscoveredFields([]);
-    addToast('Campos importados', 'success');
+    addToast('Fields imported', 'success');
   };
 
   const onSubmit = (data: EndpointForm) => saveEndpoint(data);
 
-  if (!projectId) return <p className="p-6 text-text-muted">Selecciona un proyecto primero.</p>;
+  if (!projectId) return <p className="p-6 text-text-muted">Select a project first.</p>;
 
   const endpoints = project?.external_endpoints ?? [];
 
@@ -172,7 +172,7 @@ export function Endpoints() {
         </div>
         <Button onClick={handleNew} size="sm">
           <Plus size={14} />
-          Nuevo endpoint
+          New endpoint
         </Button>
       </div>
 
@@ -180,9 +180,9 @@ export function Endpoints() {
       {endpoints.length === 0 && editing !== 'new' ? (
         <div className="flex flex-col items-center gap-3 py-16 text-text-muted-2">
           <Search size={40} strokeWidth={1.5} />
-          <p className="text-sm">Sin endpoints configurados</p>
+          <p className="text-sm">No endpoints configured</p>
           <button onClick={handleNew} className="text-sm text-accent hover:text-accent-55 transition-colors duration-200">
-            Agregar el primero
+            Add the first one
           </button>
         </div>
       ) : (
@@ -207,9 +207,9 @@ export function Endpoints() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Badge variant="ghost">{ep.fields?.length ?? 0} campos</Badge>
+                <Badge variant="ghost">{ep.fields?.length ?? 0} fields</Badge>
                 {project?.default_endpoint_id === ep._id && (
-                  <Badge variant="accent"><Star size={10} className="inline mr-1" />defecto</Badge>
+                  <Badge variant="accent"><Star size={10} className="inline mr-1" />default</Badge>
                 )}
                 <button
                   onClick={() =>
@@ -225,22 +225,22 @@ export function Endpoints() {
                       ? 'text-accent hover:text-accent-55'
                       : 'text-text-muted-2 hover:text-accent hover:bg-bg'
                   )}
-                  aria-label={`Marcar como defecto ${ep.name}`}
-                  title="Marcar como endpoint por defecto"
+                  aria-label={`Set ${ep.name} as default`}
+                  title="Set as default endpoint"
                 >
                   <Star size={14} />
                 </button>
                 <button
                   onClick={() => handleEdit(ep)}
                   className="p-1.5 rounded-md text-text-muted-2 hover:bg-bg hover:text-text transition-colors duration-200"
-                  aria-label={`Editar endpoint ${ep.name}`}
+                  aria-label={`Edit endpoint ${ep.name}`}
                 >
                   <Edit2 size={14} />
                 </button>
                 <button
                   onClick={() => deleteEndpoint(ep._id)}
                   className="p-1.5 rounded-md text-text-muted-2 hover:bg-red-900/20 hover:text-red-400 transition-colors duration-200"
-                  aria-label={`Eliminar endpoint ${ep.name}`}
+                  aria-label={`Delete endpoint ${ep.name}`}
                 >
                   <Trash2 size={14} />
                 </button>
@@ -257,17 +257,17 @@ export function Endpoints() {
           className="ds-card rounded-xl p-5 space-y-4"
         >
           <h2 className="ds-display text-sm">
-            {editing === 'new' ? 'Nuevo endpoint' : 'Editar endpoint'}
+            {editing === 'new' ? 'New endpoint' : 'Edit endpoint'}
           </h2>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label>Nombre</Label>
-              <Input placeholder="Búsqueda de propiedades" {...register('name')} error={!!errors.name} />
+              <Label>Name</Label>
+              <Input placeholder="Property search" {...register('name')} error={!!errors.name} />
               <FormError>{errors.name?.message}</FormError>
             </div>
             <div>
-              <Label>Método</Label>
+              <Label>Method</Label>
               <Select {...register('method')}>
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
@@ -278,15 +278,15 @@ export function Endpoints() {
           {/* Category - only for GET */}
           {watch('method') === 'GET' && (
             <div>
-              <Label>Categoría</Label>
+              <Label>Category</Label>
               <Select {...register('category')}>
-                <option value="request">Request (Parámetros)</option>
+                <option value="request">Request (Parameters)</option>
                 <option value="response">Response (Templates)</option>
               </Select>
               <p className="text-xs text-text-faint mt-1">
                 {watch('category') === 'request'
-                  ? 'Este endpoint se usará para recolectar datos del usuario en el paso de Parámetros.'
-                  : 'Este endpoint se usará para enviar resultados después de completar el flujo (paso de Templates).'}
+                  ? 'This endpoint will be used to collect user data in the Parameters step.'
+                  : 'This endpoint will be used to send results after completing the flow (Templates step).'}
               </p>
             </div>
           )}
@@ -294,15 +294,15 @@ export function Endpoints() {
           {/* Params_type - only for GET + request */}
           {watch('method') === 'GET' && watch('category') === 'request' && (
             <div>
-              <Label>Tipo de parámetros</Label>
+              <Label>Parameter type</Label>
               <Select {...register('params_type')}>
                 <option value="query">Query params (?name=jose)</option>
                 <option value="path">Path params (/users/:name)</option>
               </Select>
               <p className="text-xs text-text-faint mt-1">
                 {watch('params_type') === 'query'
-                  ? 'Los parámetros se envían en la URL como ?param=value (ej: /search?city=Alajuela)'
-                  : 'Los parámetros se reemplazan en la URL (ej: /users/:userId → /users/123)'}
+                  ? 'Parameters are sent in the URL as ?param=value (e.g., /search?city=Alajuela)'
+                  : 'Parameters are replaced in the URL (e.g., /users/:userId → /users/123)'}
               </p>
               <FormError>{errors.params_type?.message}</FormError>
             </div>
@@ -323,7 +323,7 @@ export function Endpoints() {
                 onClick={() => addHeader({ key: '', value: '' })}
                 className="text-xs text-accent hover:text-accent-55 transition-colors duration-200"
               >
-                + Agregar
+                + Add
               </button>
             </div>
             {headerFields.map((f, i) => (
@@ -340,7 +340,7 @@ export function Endpoints() {
           {/* Fields */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <Label>Campos</Label>
+              <Label>Fields</Label>
               <div className="flex gap-2">
                 {editing !== 'new' && (
                   <button
@@ -349,7 +349,7 @@ export function Endpoints() {
                     disabled={discovering}
                     className="text-xs text-amber-300 hover:text-amber-200 transition-colors duration-200 disabled:opacity-50"
                   >
-                    {discovering ? 'Descubriendo...' : '⚡ Discover'}
+                    {discovering ? 'Discovering...' : '⚡ Discover'}
                   </button>
                 )}
                 <button
@@ -357,7 +357,7 @@ export function Endpoints() {
                   onClick={() => addField({ name: '', label: '', type: 'string', required: false })}
                   className="text-xs text-accent hover:text-accent-55 transition-colors duration-200"
                 >
-                  + Agregar
+                  + Add
                 </button>
               </div>
             </div>
@@ -365,7 +365,7 @@ export function Endpoints() {
             {discoveredFields.length > 0 && (
               <div className="mb-3 p-3 rounded-lg bg-amber-900/20 border border-amber-700/50">
                 <p className="text-xs text-amber-300 mb-2">
-                  Campos detectados ({discoveredFields.length}):
+                  Detected fields ({discoveredFields.length}):
                 </p>
                 <div className="flex flex-wrap gap-1 mb-2">
                   {discoveredFields.map((f) => (
@@ -373,7 +373,7 @@ export function Endpoints() {
                   ))}
                 </div>
                 <button type="button" onClick={importDiscovered} className="text-xs text-amber-300 hover:text-amber-200 transition-colors duration-200">
-                  Importar todos
+                  Import all
                 </button>
               </div>
             )}
@@ -381,7 +381,7 @@ export function Endpoints() {
             {paramFields.map((f, i) => (
               <div key={f.id} className="flex gap-2 mb-2 items-start">
                 <Input placeholder="param_name" {...register(`fields.${i}.name`)} />
-                <Input placeholder="Pregunta al usuario" {...register(`fields.${i}.label`)} />
+                <Input placeholder="Prompt for user" {...register(`fields.${i}.label`)} />
                 <Select {...register(`fields.${i}.type`)} className="w-28">
                   <option value="string">string</option>
                   <option value="number">number</option>
@@ -399,8 +399,8 @@ export function Endpoints() {
           </div>
 
           <div className="flex gap-3 pt-2">
-            <Button type="submit" loading={saving}>Guardar</Button>
-            <Button type="button" variant="ghost" onClick={() => setEditing(null)}>Cancelar</Button>
+            <Button type="submit" loading={saving}>Save</Button>
+            <Button type="button" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>
           </div>
         </form>
       )}
