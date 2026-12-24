@@ -99,7 +99,7 @@ pnpm preview              # Preview production build
 1. **Create Project** — User configures AI provider credentials (API key + model + temperature)
 2. **Add Endpoints** — Define external REST APIs with typed, labeled parameters
 3. **Build Flows** (if mode=flows) — Create flows with trigger prompts, parameter mapping, API calls, and Mustache templates
-4. **Chat** — Send messages to `/api/chat/:projectId/message` — AI detects intent, calls endpoints, returns response
+4. **Chat** — Send messages to `POST /api/chat` (with `project_id`, `session_id`, `message` in body) — AI detects intent, calls endpoints, returns response
 
 ### Backend Module Pattern
 

@@ -30,7 +30,7 @@ Two operational modes adapt to your use case:
 - 🎨 **Mustache templating** — build dynamic responses from API result data
 - 📊 **Analytics & Logs** — track conversations, sessions, and error rates per project
 - 🔑 **Per-project AI config** — isolated API keys, models, and temperature per chatbot
-- 🛡️ **Production-ready backend** — Helmet, rate limiting, CORS, Zod validation, structured Pino logging
+- 🛡️ **Structured Express backend** — Helmet, rate limiting, CORS, Zod validation, structured Pino logging (for local/demo environments; see Known Limitations)
 
 ---
 
@@ -71,8 +71,8 @@ npm install -g pnpm
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Jsequeirag/sienna-builder.git
-cd sienna-builder
+git clone -b FriggaSlice https://github.com/mayur777-ui/sienna-builder.git
+cd sienna-builder/sienna-builder
 ```
 
 **2. Set up the backend**
@@ -134,6 +134,7 @@ POST /api/projects/:id/endpoints
   "name": "search product",
   "url": "https://api.example.com/products",
   "method": "GET",
+  "params_type": "query",
   "fields": [
     { "name": "query", "label": "Product name", "type": "string", "required": true },
     { "name": "size",  "label": "Size",         "type": "number", "required": false }
@@ -144,8 +145,9 @@ POST /api/projects/:id/endpoints
 ### 3 — Send a message
 
 ```jsonc
-POST /api/chat/:projectId/message
+POST /api/chat
 {
+  "project_id": "<project_id>",
   "session_id": "user-001",
   "message": "Find Nike sneakers size 42"
 }
@@ -214,21 +216,40 @@ pnpm test
 
 ## ⚠️ Known Limitations
 
-- **Database Requirement:** Running the full server (`pnpm dev` / `pnpm start`) requires a reachable MongoDB instance configured via `MONGODB_URI` in `backend/.env` (automated unit/API tests mock Mongoose models).
-- **Per-Project API Keys:** AI provider keys are stored per project in MongoDB and returned on project detail endpoints; importing an exported project sets a placeholder `CONFIGURE_API_KEY` until updated in **Config AI**.
-- **External Endpoint SSRF:** Endpoint URLs are validated as well-formed HTTP/HTTPS URLs via Zod without private-network IP filtering, so the backend should not be exposed to untrusted multi-tenant users without an allowlist/proxy.
+- **Database & Live AI:** Running the full server (`pnpm dev` / `pnpm start`) requires a reachable MongoDB instance (`MONGODB_URI` in `backend/.env`) and a valid AI provider key. Live MongoDB and live LLM end-to-end flows were not executed in the automated Vitest suite (which mocks Mongoose models and OpenAI calls).
+- **Security (Local Demo Only):** This application is intended for **local development and evaluation demos**, not unauthenticated public deployment:
+  - No user authentication or authorization middleware is implemented.
+  - Per-project `ai_config.api_key` values are stored in plaintext in MongoDB and returned on `GET /api/projects/:id` (imported projects default to `CONFIGURE_API_KEY` until updated in **Config AI**).
+  - External endpoint URLs are validated with Zod (`url()`) without private-network SSRF IP/hostname filtering.
 - **Agent Tool Loop Cap:** Autonomous Agent mode caps tool-calling iterations at 10 per message to prevent infinite model loops.
+- **pnpm Lockfile:** Recent devDependency additions (e.g. Vitest) may trigger pnpm release-age checks under `--frozen-lockfile` in strict environments; use `pnpm install` if `--frozen-lockfile` rejects recent releases.
+
+---
+
+## 📸 Screenshots & Demo
+
+> Add screenshots of the running UI (`Dashboard`, `Flows Wizard`, `Simulator`) or a short demo video link here before final submission.
+
+---
+
+## 🔄 Upstream Attribution & Changes
+
+This project is based on [Jsequeirag/sienna-builder](https://github.com/Jsequeirag/sienna-builder) (MIT License © 2026 José Luis Sequeira G). Key modifications made in this branch (`FriggaSlice`):
+
+- **Repository Restructure:** Renamed `be/` → `backend/` and `fe/` → `frontend/`; removed unused `.skills/` and `widget/` directories.
+- **Backend Bug Fixes:** Fixed shadowed `GET /api/projects/:projectId/flows/stats` route order, preserved `source`/`static_value`/`missing_message` in `flows.schema.ts`, fixed duplicate user message & unbounded `while (true)` loop in `aiService.ts`, and added cascade delete + ObjectId validation + import key fallback in `projects.service.ts`.
+- **Frontend Bug Fixes:** Fixed `Dashboard` `DashboardData` type & `updatedAt` field mismatch, awaited `mutateAsync` in `FlowWizard`, invalidated `['projects']` on import in `ConfigAI`, synced project selection in `Simulator`, and resolved TypeScript strict-mode build errors.
+- **Testing:** Added Vitest + Supertest (`backend/`, 15 tests) and Vitest + Testing Library (`frontend/`, 10 tests).
 
 ---
 
 ## 🤖 AI Development Experience (Code0 VS Code Extension)
 
-During development, the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`frigga.code0`) was used alongside manual verification for:
+> Document 3–5 specific tasks you personally ran using the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`frigga.code0`) before submitting:
 
-1. **Codebase Architecture & Route Understanding:** Used Code0 to trace the `Routes → Controller → Service → Model` flow and identify that `GET /flows/stats` was shadowed by `GET /flows/:id`. *Verified:* Reordered routes in `backend/src/modules/flows/flows.routes.ts` and confirmed with Supertest.
-2. **Schema & TypeScript Alignment:** Used Code0 to inspect mismatches between Mongoose models (`Flow`, `Message`), Zod schemas (`flows.schema.ts`), and frontend `DashboardData` types. *Verified:* Updated schemas and ran `pnpm build` in both `backend/` and `frontend/` with zero errors.
-3. **Agent Mode Debugging:** Used Code0 to review `chatWithTools` in `backend/src/services/aiService.ts`, uncovering duplicate user message appending and an unbounded `while (true)` loop. *Verified:* Added deduplication and a 10-iteration cap, backed by unit tests in `services.test.ts`.
-4. **Test Suite Scaffolding:** Used Code0 to structure Vitest + Supertest and Testing Library test suites for core backend services and frontend Zustand stores/components. *Verified:* Executed `pnpm test` across both packages (25/25 passing).
+1. **Task 1 — [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
+2. **Task 2 — [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
+3. **Task 3 — [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
 
 ---
 
