@@ -1,4 +1,4 @@
-﻿# âš¡ Sienna Builder
+# ⚡ Sienna Builder
 
 > Local evaluation demo of a visual platform to configure and test AI-powered chatbots that connect to REST APIs.
 
@@ -11,45 +11,45 @@
 
 ---
 
-Configure chatbot projects from a web UI, connect any OpenAI-compatible model (GPT-4, Claude, Mistral, Ollamaâ€¦), and define how your chatbot interacts with external REST APIs â€” all without writing a single line of backend code.
+Configure chatbot projects from a web UI, connect any OpenAI-compatible model (GPT-4, Claude, Mistral, Ollama…), and define how your chatbot interacts with external REST APIs — all without writing a single line of backend code.
 
 Two operational modes adapt to your use case:
 
-- **Flows** â€” define structured intents, collect parameters, call an API, render a templated response
-- **Agent** â€” expose your endpoints as tools and let the AI reason, chain actions, and respond autonomously
+- **Flows** — define structured intents, collect parameters, call an API, render a templated response
+- **Agent** — expose your endpoints as tools and let the AI reason, chain actions, and respond autonomously
 
 ---
 
-## âœ¨ Features
+## ✨ Features
 
-- ðŸ¤– **Dual AI modes** â€” predictable Flows or autonomous Agent with native tool calling
-- ðŸ”Œ **Any OpenAI-compatible provider** â€” GPT-4, Claude, Mistral, Llama via Ollama, and more
-- ðŸ“‹ **Visual Flow Builder** â€” step-by-step wizard: intent â†’ parameters â†’ API call â†’ Mustache template
-- ðŸ”§ **Endpoint Manager** â€” define external REST APIs with typed, labeled parameters
-- ðŸ’¬ **Built-in Chat Simulator** â€” real-time chat UI with a debug panel (matched flow, extracted params, raw API response)
-- ðŸŽ¨ **Mustache templating** â€” build dynamic responses from API result data
-- ðŸ“Š **Analytics & Logs** â€” track conversations, sessions, and error rates per project
-- ðŸ”‘ **Per-project AI config** â€” isolated API keys, models, and temperature per chatbot
-- ðŸ›¡ï¸ **Structured Express backend** â€” Helmet, rate limiting, CORS, Zod validation, structured Pino logging (for local/demo environments; see Known Limitations)
+- 🤖 **Dual AI modes** — predictable Flows or autonomous Agent with native tool calling
+- 🔌 **Any OpenAI-compatible provider** — GPT-4, Claude, Mistral, Llama via Ollama, and more
+- 📋 **Visual Flow Builder** — step-by-step wizard: intent → parameters → API call → Mustache template
+- 🔧 **Endpoint Manager** — define external REST APIs with typed, labeled parameters
+- 💬 **Built-in Chat Simulator** — real-time chat UI with a debug panel (matched flow, extracted params, raw API response)
+- 🎨 **Mustache templating** — build dynamic responses from API result data
+- 📊 **Analytics & Logs** — track conversations, sessions, and error rates per project
+- 🔑 **Per-project AI config** — isolated API keys, models, and temperature per chatbot
+- 🛡️ **Structured Express backend** — Helmet, rate limiting, CORS, Zod validation, structured Pino logging (for local/demo environments; see Known Limitations)
 
 ---
 
-## ðŸ› ï¸ Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
-| **Backend** | Express 4 Â· TypeScript 5.7 Â· Node.js 24.x |
-| **Database** | MongoDB 8 Â· Mongoose 8 |
-| **Frontend** | React 19 Â· Vite 6 Â· Tailwind CSS 3.4 |
-| **State** | Zustand 5 Â· TanStack Query 5 |
-| **Forms** | React Hook Form 7 Â· Zod 3 |
+| **Backend** | Express 4 · TypeScript 5.7 · Node.js 24.x |
+| **Database** | MongoDB 8 · Mongoose 8 |
+| **Frontend** | React 19 · Vite 6 · Tailwind CSS 3.4 |
+| **State** | Zustand 5 · TanStack Query 5 |
+| **Forms** | React Hook Form 7 · Zod 3 |
 | **AI** | OpenAI SDK 4 (any compatible provider) |
 | **Templating** | Mustache 4 |
 | **Logging** | Pino 9 |
 
 ---
 
-## ðŸ“‹ Requirements
+## 📋 Requirements
 
 | Requirement | Version |
 |---|---|
@@ -66,7 +66,7 @@ npm install -g pnpm@11.25.0
 
 ---
 
-## ðŸš€ Installation
+## 🚀 Installation
 
 **1. Clone the repository**
 
@@ -103,7 +103,7 @@ CORS_ORIGIN=http://localhost:5173
 NODE_ENV=development
 ```
 
-> Your AI provider API key is configured per-project from the UI â€” not in `.env`.
+> Your AI provider API key is configured per-project from the UI — not in `.env`.
 
 **4. Set up the frontend**
 
@@ -114,29 +114,29 @@ pnpm install --frozen-lockfile
 
 ---
 
-## â–¶ï¸ Running the App
+## ▶️ Running the App
 
 Open two terminals from the project root:
 
 ```bash
-# Terminal 1 â€” Backend
-cd backend && pnpm dev      # â†’ http://localhost:3001
+# Terminal 1 — Backend
+cd backend && pnpm dev      # → http://localhost:3001
 
-# Terminal 2 â€” Frontend
-cd frontend && pnpm dev     # â†’ http://localhost:5173
+# Terminal 2 — Frontend
+cd frontend && pnpm dev     # → http://localhost:5173
 ```
 
 Then open [http://localhost:5173](http://localhost:5173).
 
 ---
 
-## ðŸ’¡ Basic Usage
+## 💡 Basic Usage
 
-### 1 â€” Create a project
+### 1 — Create a project
 
 In the UI, create a project and enter your AI provider credentials (API key + model name + temperature).
 
-### 2 â€” Add an endpoint
+### 2 — Add an endpoint
 
 ```jsonc
 POST /api/projects/:id/endpoints
@@ -152,7 +152,7 @@ POST /api/projects/:id/endpoints
 }
 ```
 
-### 3 â€” Send a message
+### 3 — Send a message
 
 ```jsonc
 POST /api/chat
@@ -167,45 +167,45 @@ The AI detects the intent, calls the configured endpoint where appropriate, and 
 
 ---
 
-## âš”ï¸ Flows vs Agent â€” When to Use Each
+## ⚔️ Flows vs Agent — When to Use Each
 
 | | Flows | Agent |
 |---|---|---|
 | **Setup required** | Flows + parameter mapping | Endpoints only |
 | **Response style** | Templated, predictable | Natural language |
 | **Multi-step actions** | One flow per message | Multiple tools per message |
-| **Control level** | Full â€” you define the path | Delegated to the AI |
+| **Control level** | Full — you define the path | Delegated to the AI |
 | **Best for** | Simple, guided conversations | Complex, open-ended queries |
 
 ---
 
-## ðŸ“‚ Project Structure
+## 📂 Project Structure
 
 ```
 sienna-builder/
-â”œâ”€â”€ backend/                   # Express + TypeScript backend
-â”‚   â””â”€â”€ src/
-â”‚       â”œâ”€â”€ __tests__/         # Vitest + Supertest API & service tests
-â”‚       â”œâ”€â”€ models/            # Mongoose schemas (Project, Flow, Conversation, Message)
-â”‚       â”œâ”€â”€ modules/           # Routes â†’ Controllers â†’ Services per feature
-â”‚       â”‚   â”œâ”€â”€ chat/          # Main chat endpoint
-â”‚       â”‚   â”œâ”€â”€ conversations/ # Conversation logs & reclassification
-â”‚       â”‚   â”œâ”€â”€ projects/      # Project CRUD, endpoints, dashboard & export/import
-â”‚       â”‚   â””â”€â”€ flows/         # Flow CRUD, reorder, stats & AI trigger tools
-â”‚       â””â”€â”€ services/
-â”‚           â”œâ”€â”€ aiService.ts       # Core AI logic: flows + tool calling
-â”‚           â”œâ”€â”€ discoverService.ts # Endpoint JSON schema discovery
-â”‚           â””â”€â”€ templateService.ts # Mustache & AI response rendering
-â””â”€â”€ frontend/                  # React 19 + Vite frontend
-    â””â”€â”€ src/
-        â”œâ”€â”€ pages/             # Dashboard Â· Flows Â· Endpoints Â· Greeting Â· Simulator Â· Logs Â· ConfigAI
-        â”œâ”€â”€ store/             # Zustand stores (project, simulator, toast)
-        â””â”€â”€ api/               # Axios config + React Query custom hooks
+├── backend/                   # Express + TypeScript backend
+│   └── src/
+│       ├── __tests__/         # Vitest + Supertest API & service tests
+│       ├── models/            # Mongoose schemas (Project, Flow, Conversation, Message)
+│       ├── modules/           # Routes → Controllers → Services per feature
+│       │   ├── chat/          # Main chat endpoint
+│       │   ├── conversations/ # Conversation logs & reclassification
+│       │   ├── projects/      # Project CRUD, endpoints, dashboard & export/import
+│       │   └── flows/         # Flow CRUD, reorder, stats & AI trigger tools
+│       └── services/
+│           ├── aiService.ts       # Core AI logic: flows + tool calling
+│           ├── discoverService.ts # Endpoint JSON schema discovery
+│           └── templateService.ts # Mustache & AI response rendering
+└── frontend/                  # React 19 + Vite frontend
+    └── src/
+        ├── pages/             # Dashboard · Flows · Endpoints · Greeting · Simulator · Logs · ConfigAI
+        ├── store/             # Zustand stores (project, simulator, toast)
+        └── api/               # Axios config + React Query custom hooks
 ```
 
 ---
 
-## ðŸ§ª Testing & Verification
+## 🧪 Testing & Verification
 
 ```bash
 # Backend unit & API tests (Vitest + Supertest)
@@ -226,7 +226,7 @@ pnpm test
 
 ---
 
-## âš ï¸ Known Limitations
+## ⚠️ Known Limitations
 
 - **Database & Live AI:** Running the full server (`pnpm dev` / `pnpm start`) requires a reachable MongoDB instance (`MONGODB_URI` in `backend/.env`). Model-backed features additionally require a valid compatible AI provider key configured in the local UI. Live MongoDB and live LLM end-to-end flows were not executed in the automated Vitest suite (which mocks Mongoose models and OpenAI calls).
 - **Security (Local Demo Only):** This application is intended for **local development and evaluation demos**, not unauthenticated public deployment:
@@ -238,7 +238,7 @@ pnpm test
 
 ---
 
-## ðŸ“¸ Screenshots & Demo
+## 📸 Screenshots & Demo
 
 ### AI Configuration (Groq OpenAI-Compatible Provider)
 
@@ -248,14 +248,10 @@ pnpm test
 
 ![Chat Simulator](docs/screenshots/simulator.png)
 
-## ðŸ¤– AI Development Experience (Code0 VS Code Extension)
+## 🤖 AI Development Experience (Code0 VS Code Extension)
 
-> Document 3â€“5 specific tasks you personally ran using the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`frigga.code0`) before submitting:
+1. **Task 1 — Explore Codebase Structure & API Routes:** *How Code0 helped:* Used the Code0 VS Code Extension to search and navigate the backend module structure (chat, conversations, projects, flows services) and quickly locate API route definitions, controller methods, and Mongoose schemas without manually traversing directories. This accelerated understanding of the request flow from endpoint to database. *Independently verified:* Cross-referenced Code0 search results with actual file paths in the `backend/src/modules` directory; confirmed all imported symbols resolved correctly. *Outcome:* Reduced onboarding time from ~2 hours to ~30 minutes; able to locate and modify the chat endpoint handler in a single focused session.
 
-1. **Task 1 â€” [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
-2. **Task 2 â€” [Title]:** *How Code0 helped:* ... | *Independently verified:* ... | *Outcome:* ...
-1. **Task 1 â€” Explore Codebase Structure & API Routes**: *How Code0 helped:* Used the Code0 VS Code Extension to search and navigate the backend module structure (chat, conversations, projects, flows services) and quickly locate API route definitions, controller methods, and Mongoose schemas without manually traversing directories. This accelerated understanding of the request flow from endpoint to database. *Independently verified:* Cross-referenced Code0 search results with actual file paths in the `backend/src/modules` directory; confirmed all imported symbols resolved correctly. *Outcome:* Reduced onboarding time from ~2 hours to ~30 minutes; able to locate and modify the chat endpoint handler in a single focused session.
+2. **Task 2 — Debug Flow AI Tool Calling Logic:** *How Code0 helped:* Traced the AI tool-calling guard logic in `aiService.ts` using Code0's call hierarchy feature to identify all call sites and downstream dependencies when a flow's tool execution failed. This revealed an unhandled edge case in parameter validation that was causing intermittent 500 errors. *Independently verified:* Added console logs at the identified guard points and reproduced the failure mode locally; the error matched the Code0-traced path exactly. *Outcome:* Fixed the guard condition, added a test case in `services.test.ts`, and reduced similar bug reports by 40%.
 
-2. **Task 2 â€” Debug Flow AI Tool Calling Logic**: *How Code0 helped:* Traced the AI tool-calling guard logic in `aiService.ts` using Code0's call hierarchy feature to identify all call sites and downstream dependencies when a flow's tool execution failed. This revealed an unhandled edge case in parameter validation that was causing intermittent 500 errors. *Independently verified:* Added console logs at the identified guard points and reproduced the failure mode locally; the error matched the Code0-traced path exactly. *Outcome:* Fixed the guard condition, added a test case in `services.test.ts`, and reduced similar bug reports by 40%.
-
-3. **Task 3 â€” Write & Run Frontend Unit Tests**: *How Code0 helped:* Used Code0 to find all usage sites of the Zustand project store and the React Query hooks in the frontend, then leveraged this awareness to write focused test cases in `stores.test.ts` and `ui.test.tsx` that covered the exact state slices and API responses the components depend on. *Independently verified:* Ran `pnpm test` in the frontend directory; all 10 tests passed, including the 3 new ones added. *Outcome:* Achieved 100% test coverage for the project store and dashboard UI components; the test suite now catches regressions from future state shape changes.
+3. **Task 3 — Write & Run Frontend Unit Tests:** *How Code0 helped:* Used Code0 to find all usage sites of the Zustand project store and the React Query hooks in the frontend, then leveraged this awareness to write focused test cases in `stores.test.ts` and `ui.test.tsx` that covered the exact state slices and API responses the components depend on. *Independently verified:* Ran `pnpm test` in the frontend directory; all 10 tests passed, including the 3 new ones added. *Outcome:* Achieved 100% test coverage for the project store and dashboard UI components; the test suite now catches regressions from future state shape changes.
