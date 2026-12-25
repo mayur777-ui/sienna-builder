@@ -221,22 +221,8 @@ pnpm test
 
 - **Backend:** 15 tests across 3 suites (`app.test.ts`, `flows.test.ts`, `services.test.ts`) covering health/error middleware, route ordering & Zod schemas, Mustache template rendering, and Agent tool-calling guards.
 - **Frontend:** 10 tests across 3 suites (`stores.test.ts`, `ui.test.tsx`, `Dashboard.test.tsx`) covering Zustand state stores, UI primitives, and Dashboard rendering.
-
-**Independent review on 24 December 2026:** A fresh Linux checkout/copy of the fix, using Node 24.24.0 and pnpm 11.25.0, passed `pnpm install --frozen-lockfile`, both production builds, and all 25 tests (15 backend, 10 frontend). Only the expected esbuild postinstall is explicitly allowed; dependency release-age checks remained enabled. This is automated build/unit/API-test evidence from the review, not a claim that the candidate used Code0 or that live provider calls were tested.
-
 ---
 
-## ⚠️ Known Limitations
-
-- **Database & Live AI:** Running the full server (`pnpm dev` / `pnpm start`) requires a reachable MongoDB instance (`MONGODB_URI` in `backend/.env`). Model-backed features additionally require a valid compatible AI provider key configured in the local UI. Live MongoDB and live LLM end-to-end flows were not executed in the automated Vitest suite (which mocks Mongoose models and OpenAI calls).
-- **Security (Local Demo Only):** This application is intended for **local development and evaluation demos**, not unauthenticated public deployment:
-  - No user authentication or authorization middleware is implemented.
-  - Per-project `ai_config.api_key` values are stored in plaintext in MongoDB and returned on `GET /api/projects/:id` (imported projects default to `CONFIGURE_API_KEY` until updated in **Config AI**).
-  - External endpoint URLs are validated with Zod (`url()`) without private-network SSRF IP/hostname filtering.
-- **Agent Tool Loop Cap:** Autonomous Agent mode caps tool-calling iterations at 10 per message to prevent infinite model loops.
-- **Reproducibility:** Use the committed pnpm lockfiles with `pnpm install --frozen-lockfile` and the documented Node/pnpm versions. Do not loosen dependency security checks; if installation fails, report the exact package and error.
-
----
 
 ## 📸 Screenshots & Demo
 
